@@ -421,7 +421,6 @@
       display: block;
     }
 
-    /* إخفاء راديو المتصفح بشكل يحافظ على إمكانية الوصول بلوحة المفاتيح */
     .restaurant-radio {
       position: absolute;
       opacity: 0;
@@ -486,7 +485,6 @@
       padding-left: 16px;
     }
 
-    /* علامة الصح الذهبية في الزاوية عند الاختيار */
     .restaurant-check {
       position: absolute;
       top: 9px;
@@ -509,7 +507,6 @@
       stroke-width: 3.2;
     }
 
-    /* حالة البطاقة النشطة (:checked) */
     .restaurant-radio:checked + .restaurant-card {
       border-color: var(--accent-start);
       background: var(--accent-soft);
@@ -534,7 +531,6 @@
       transform: scale(1);
     }
 
-    /* حالة الخطأ لشبكة المطاعم */
     .field-group.is-invalid .restaurant-card {
       border-color: rgba(244, 63, 94, 0.45);
     }
@@ -596,7 +592,6 @@
       overflow: hidden;
     }
 
-    /* لمعة ضوئية عابرة (Sheen effect) */
     .submit-btn::after {
       content: '';
       position: absolute;
@@ -659,13 +654,8 @@
       display: none;
     }
 
-    .submit-btn.is-loading .spinner {
-      display: inline-block;
-    }
-
-    .submit-btn.is-loading .btn-arrow {
-      display: none;
-    }
+    .submit-btn.is-loading .spinner { display: inline-block; }
+    .submit-btn.is-loading .btn-arrow { display: none; }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
@@ -731,13 +721,31 @@
       font-size: 1.48rem;
       font-weight: 800;
       color: var(--text-primary);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .success-subtitle {
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    /* الملاحظة الحمراء المخصصة */
+    .success-note {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      border-radius: 13px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      color: #ff4d4d;
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.65;
+      text-align: center;
+      box-shadow: 0 8px 20px -12px rgba(239, 68, 68, 0.45);
     }
 
     .receipt {
@@ -797,9 +805,7 @@
       word-break: break-word;
     }
 
-    .receipt-val.ltr {
-      direction: ltr;
-    }
+    .receipt-val.ltr { direction: ltr; }
 
     .restaurant-pill {
       display: inline-flex;
@@ -937,7 +943,7 @@
       display: none;
       width: 100%;
       padding: 10px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-radius: 12px;
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
@@ -1016,13 +1022,8 @@
         border-radius: 22px;
       }
 
-      .card-title {
-        font-size: 1.45rem;
-      }
-
-      .restaurant-grid {
-        gap: 9px;
-      }
+      .card-title { font-size: 1.45rem; }
+      .restaurant-grid { gap: 9px; }
 
       .restaurant-card {
         padding: 11px 10px;
@@ -1039,12 +1040,9 @@
         padding-left: 14px;
       }
 
-      .success-actions {
-        grid-template-columns: 1fr;
-      }
+      .success-actions { grid-template-columns: 1fr; }
     }
 
-    /* احترام إعداد تقليل الحركة في النظام */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1187,43 +1185,59 @@
             </p>
           </div>
 
-          <!-- الحقل الثالث: المطعم (بطاقات اختيار 2x2) -->
+          <!-- الحقل الثالث: المطعم -->
           <div class="field-group" id="restaurantGroup">
             <span class="field-label" id="restaurantLabel">
               المطعم
               <span class="required-dot" aria-hidden="true">*</span>
             </span>
 
-            <div class="restaurant-grid" role="radiogroup" aria-labelledby="restaurantLabel" aria-describedby="restaurantError">
-              <!-- 1. OG بركر -->
-              <div class="restaurant-option">
-                <input class="restaurant-radio" type="radio" id="rest_og" name="restaurant" value="OG بركر" />
-                <label class="restaurant-card" for="rest_og">
+            <div
+              class="restaurant-grid"
+              role="radiogroup"
+              aria-labelledby="restaurantLabel"
+              aria-describedby="restaurantError"
+            >
+              <!-- OG بركر -->
+              <label class="restaurant-option">
+                <input
+                  type="radio"
+                  name="restaurant"
+                  value="OG بركر"
+                  class="restaurant-radio"
+                  required
+                />
+                <span class="restaurant-card">
                   <span class="restaurant-icon-box" aria-hidden="true">
-                    <!-- أيقونة بركر SVG -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M4 11a8 8 0 0 1 16 0H4Z" />
-                      <line x1="3" y1="14" x2="21" y2="14" />
-                      <path d="M4 17h16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 11h16a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a1 1 0 0 1 1-1z" />
+                      <path d="M5 11a7 7 0 0 1 14 0" />
+                      <path d="M5 15v2a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-2" />
                     </svg>
                   </span>
-                  <span class="restaurant-name"><bdi dir="auto">OG بركر</bdi></span>
+                  <span class="restaurant-name">OG بركر</span>
                   <span class="restaurant-check" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </span>
-                </label>
-              </div>
+                </span>
+              </label>
 
-              <!-- 2. أيوب -->
-              <div class="restaurant-option">
-                <input class="restaurant-radio" type="radio" id="rest_ayoub" name="restaurant" value="أيوب" />
-                <label class="restaurant-card" for="rest_ayoub">
+              <!-- أيوب -->
+              <label class="restaurant-option">
+                <input
+                  type="radio"
+                  name="restaurant"
+                  value="أيوب"
+                  class="restaurant-radio"
+                />
+                <span class="restaurant-card">
                   <span class="restaurant-icon-box" aria-hidden="true">
-                    <!-- أيقونة شواية / نار SVG -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 2c.5 3.5-2.5 5-2.5 8.5a2.5 2.5 0 0 0 5 0c0-1-.4-1.9-1-2.5 2.5 1.2 4.5 3.8 4.5 7a6 6 0 0 1-12 0c0-4.5 3.5-7 6-13Z" />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                      <path d="M7 2v20" />
+                      <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
                     </svg>
                   </span>
                   <span class="restaurant-name">أيوب</span>
@@ -1232,16 +1246,20 @@
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </span>
-                </label>
-              </div>
+                </span>
+              </label>
 
-              <!-- 3. البستان -->
-              <div class="restaurant-option">
-                <input class="restaurant-radio" type="radio" id="rest_bustan" name="restaurant" value="البستان" />
-                <label class="restaurant-card" for="rest_bustan">
+              <!-- البستان -->
+              <label class="restaurant-option">
+                <input
+                  type="radio"
+                  name="restaurant"
+                  value="البستان"
+                  class="restaurant-radio"
+                />
+                <span class="restaurant-card">
                   <span class="restaurant-icon-box" aria-hidden="true">
-                    <!-- أيقونة ورقة / طبيعة SVG -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
                       <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
                     </svg>
@@ -1252,20 +1270,24 @@
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </span>
-                </label>
-              </div>
+                </span>
+              </label>
 
-              <!-- 4. دار اليمن -->
-              <div class="restaurant-option">
-                <input class="restaurant-radio" type="radio" id="rest_yemen" name="restaurant" value="دار اليمن" />
-                <label class="restaurant-card" for="rest_yemen">
+              <!-- دار اليمن -->
+              <label class="restaurant-option">
+                <input
+                  type="radio"
+                  name="restaurant"
+                  value="دار اليمن"
+                  class="restaurant-radio"
+                />
+                <span class="restaurant-card">
                   <span class="restaurant-icon-box" aria-hidden="true">
-                    <!-- أيقونة طبق تقديم بغطاء (Cloche) SVG -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-                      <path d="M4 17a8 8 0 0 1 16 0" />
-                      <line x1="2" y1="17" x2="22" y2="17" />
-                      <line x1="4" y1="20" x2="20" y2="20" />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 4v2" />
+                      <path d="M4 16a8 8 0 0 1 16 0" />
+                      <path d="M2 16h20" />
+                      <path d="M4 20h16" />
                     </svg>
                   </span>
                   <span class="restaurant-name">دار اليمن</span>
@@ -1274,12 +1296,12 @@
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </span>
-                </label>
-              </div>
+                </span>
+              </label>
             </div>
 
             <p class="error-msg" id="restaurantError" role="alert">
-              يرجى اختيار المطعم المطلوب
+              يرجى اختيار المطعم
             </p>
           </div>
 
@@ -1295,9 +1317,9 @@
         </form>
       </div>
 
-      <!-- قسم النجاح / الإيصال الرقمي الفاخر -->
+      <!-- قسم النجاح / الإيصال -->
       <div class="success-view" id="successView" aria-live="polite">
-        <div class="checkmark-wrap" aria-hidden="true">
+        <div class="checkmark-wrap" id="checkmarkWrap" aria-hidden="true">
           <svg class="checkmark-svg" viewBox="0 0 56 56">
             <circle class="checkmark-circle" cx="28" cy="28" r="26" />
             <path class="checkmark-check" d="M16 29l8 8 16-17" />
@@ -1305,7 +1327,11 @@
         </div>
 
         <h2 class="success-title">تم التسجيل بنجاح!</h2>
-        <p class="success-subtitle">تم حفظ بياناتك وإصدار رمز التسجيل الخاص بك</p>
+        <p class="success-subtitle">شكراً لتسجيلك إن شاء الله تستمتع بيومك</p>
+
+        <p class="success-note" role="note">
+          ملاحظة: لازم تروح مو تغلس ترى تندججج 🔪🔪
+        </p>
 
         <div class="demo-note" id="demoNote">
           وضع المعاينة التجريبي — لم تُرسل البيانات بعد إلى Google Sheets
@@ -1349,13 +1375,12 @@
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
-            <span id="copyBtnText">نسخ الرمز</span>
+            نسخ الرمز
           </button>
         </div>
       </div>
     </section>
 
-    <!-- تذييل بسيط وراقٍ -->
     <footer class="footer-note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -1365,438 +1390,367 @@
     </footer>
   </main>
 
-  <!-- إشعار Toast -->
+  <!-- إشعار نسخ الرمز -->
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-    <span id="toastText">تم نسخ رمز التسجيل</span>
+    تم نسخ رمز التسجيل ✓
   </div>
 
   <script>
-    // =========================================================================
-    // ضع رابط تطبيق الويب (Web app URL) من Google Apps Script الذي ينتهي بـ /exec
-    // في السطر أعلاه فقط، ولا تغيّر دالة isConfigured().
-    // =========================================================================
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw9zyC-2XTBhWtHq7QlxjWWFC88DH6pruD5cy-0D1AbttEfr_063q0vQYBsci3oQSF4/exec';
+    // =========================================================
+    // ضع رابط تطبيق الويب (Web App URL) من Google Apps Script هنا
+    // انسخه من: Deploy > Manage deployments > Copy (ينتهي بـ /exec)
+    // =========================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9zyC-2XTBhWtHq7QlxjWWFC88DH6pruD5cy-0D1AbttEfr_063q0vQYBsci3oQSF4/exec";
 
     (() => {
-      // دالة محمية من خطأ الاستبدال الشامل (Find & Replace)
+      // حماية دالة التحقق من خطأ "استبدال الكل"
+      const PLACEHOLDER_TOKEN = "PUT_YOUR_" + "WEB_APP_URL_HERE";
+
       function isConfigured() {
-        const placeholder = 'PUT' + '_YOUR_WEB_APP_URL_HERE';
+        if (typeof SCRIPT_URL !== "string") return false;
+        const trimmed = SCRIPT_URL.trim();
         return (
-          typeof SCRIPT_URL === 'string' &&
-          SCRIPT_URL.trim().startsWith('https://script.google.com/') &&
-          !SCRIPT_URL.includes(placeholder)
+          trimmed.startsWith("https://script.google.com/") &&
+          trimmed.endsWith("/exec") &&
+          !trimmed.includes(PLACEHOLDER_TOKEN)
         );
       }
 
       // عناصر الصفحة
-      const formSection = document.getElementById('formSection');
-      const successView = document.getElementById('successView');
-      const setupBanner = document.getElementById('setupBanner');
-      const formAlert = document.getElementById('formAlert');
-      const formAlertText = document.getElementById('formAlertText');
-      const demoNote = document.getElementById('demoNote');
-      const form = document.getElementById('registrationForm');
+      const formSection = document.getElementById("formSection");
+      const successView = document.getElementById("successView");
+      const setupBanner = document.getElementById("setupBanner");
+      const demoNote = document.getElementById("demoNote");
+      const formAlert = document.getElementById("formAlert");
+      const formAlertText = document.getElementById("formAlertText");
+      const registrationForm = document.getElementById("registrationForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const btnText = submitBtn.querySelector(".btn-text");
+      const newRegBtn = document.getElementById("newRegBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const toast = document.getElementById("toast");
 
-      const websiteInput = document.getElementById('website');
+      const nameGroup = document.getElementById("nameGroup");
+      const phoneGroup = document.getElementById("phoneGroup");
+      const restaurantGroup = document.getElementById("restaurantGroup");
+      const fullNameInput = document.getElementById("fullName");
+      const phoneInput = document.getElementById("phoneNumber");
+      const websiteInput = document.getElementById("website");
+      const restaurantRadios = Array.from(
+        document.querySelectorAll('input[name="restaurant"]')
+      );
 
-      const nameGroup = document.getElementById('nameGroup');
-      const nameInput = document.getElementById('fullName');
-      const nameError = document.getElementById('nameError');
+      const receiptCodeEl = document.getElementById("receiptCode");
+      const receiptNameEl = document.getElementById("receiptName");
+      const receiptPhoneEl = document.getElementById("receiptPhone");
+      const receiptRestaurantEl = document.getElementById("receiptRestaurant");
+      const receiptTimeEl = document.getElementById("receiptTime");
+      const checkmarkWrap = document.getElementById("checkmarkWrap");
 
-      const phoneGroup = document.getElementById('phoneGroup');
-      const phoneInput = document.getElementById('phoneNumber');
-      const phoneError = document.getElementById('phoneError');
-
-      const restaurantGroup = document.getElementById('restaurantGroup');
-      const restaurantRadios = form.querySelectorAll('input[name="restaurant"]');
-
-      const submitBtn = document.getElementById('submitBtn');
-      const btnText = submitBtn.querySelector('.btn-text');
-
-      const receiptCode = document.getElementById('receiptCode');
-      const receiptName = document.getElementById('receiptName');
-      const receiptPhone = document.getElementById('receiptPhone');
-      const receiptRestaurant = document.getElementById('receiptRestaurant');
-      const receiptTime = document.getElementById('receiptTime');
-
-      const newRegBtn = document.getElementById('newRegBtn');
-      const copyBtn = document.getElementById('copyBtn');
-      const copyBtnText = document.getElementById('copyBtnText');
-
-      const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toastText');
-
-      let lastSubmittedCode = '';
+      let currentRegCode = "";
       let toastTimer = null;
-      let copyResetTimer = null;
-      let touched = { name: false, phone: false, restaurant: false };
 
+      // إظهار شريط المعاينة التجريبي إذا لم يتم إدخال رابط السكربت الصحيح
       if (!isConfigured()) {
-        setupBanner.classList.add('is-visible');
+        setupBanner.classList.add("is-visible");
       }
 
-      // =========================================
-      // دوال مساعدة للنصوص والأرقام والوقت
-      // =========================================
-      function toStandardDigits(str) {
-        return String(str)
-          .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
-          .replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06F0);
+      // تحويل الأرقام العربية والفارسية إلى إنجليزية
+      function normalizeDigits(str) {
+        return String(str || "")
+          .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+          .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
       }
 
-      function normalizePhone(raw) {
-        const standard = toStandardDigits(raw).trim();
-        const hasPlus = standard.startsWith('+');
-        const digits = standard.replace(/\D/g, '');
-        return hasPlus ? '+' + digits : digits;
-      }
-
-      function showToast(message) {
-        toastText.textContent = message;
-        toast.classList.add('is-show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.remove('is-show');
-        }, 2600);
-      }
-
-      function formatBaghdadDateTime(dateObj) {
-        try {
-          return dateObj.toLocaleString('ar-IQ', {
-            timeZone: 'Asia/Baghdad',
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
-          });
-        } catch (e) {
-          return dateObj.toLocaleString();
-        }
+      function normalizeName(str) {
+        return String(str || "").trim().replace(/\s+/g, " ");
       }
 
       function getSelectedRestaurant() {
-        const checked = form.querySelector('input[name="restaurant"]:checked');
-        return checked ? checked.value : '';
+        const checked = restaurantRadios.find((r) => r.checked);
+        return checked ? checked.value : "";
       }
 
-      // =========================================
-      // التحقق من صحة الحقول الثلاثة
-      // =========================================
-      function validateName(showError = true) {
-        const value = nameInput.value.trim().replace(/\s+/g, ' ');
-        const words = value.split(' ').filter((w) => w.length >= 2);
-        const isValid = words.length >= 3;
-
-        if (!value && !showError) {
-          nameGroup.classList.remove('is-valid', 'is-invalid');
-          return false;
+      function generateRegCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let code = "";
+        for (let i = 0; i < 6; i++) {
+          code += chars[Math.floor(Math.random() * chars.length)];
         }
-
-        if (isValid) {
-          nameGroup.classList.add('is-valid');
-          nameGroup.classList.remove('is-invalid');
-          return true;
-        } else if (showError) {
-          nameError.textContent = 'يرجى إدخال الاسم الثلاثي كاملاً (ثلاث كلمات على الأقل)';
-          nameGroup.classList.add('is-invalid');
-          nameGroup.classList.remove('is-valid');
-        }
-        return false;
+        return "REG-" + code;
       }
 
-      function validatePhone(showError = true) {
-        const normalized = normalizePhone(phoneInput.value);
-        const digitsOnly = normalized.replace(/\D/g, '');
-        const isValid = /^\+?\d+$/.test(normalized) && digitsOnly.length >= 7 && digitsOnly.length <= 15;
-
-        if (!phoneInput.value.trim() && !showError) {
-          phoneGroup.classList.remove('is-valid', 'is-invalid');
-          return false;
+      function formatBaghdadNow() {
+        try {
+          return new Intl.DateTimeFormat("ar-IQ", {
+            dateStyle: "long",
+            timeStyle: "short",
+            timeZone: "Asia/Baghdad",
+          }).format(new Date());
+        } catch {
+          return new Date().toLocaleString("ar-IQ");
         }
-
-        if (isValid) {
-          phoneGroup.classList.add('is-valid');
-          phoneGroup.classList.remove('is-invalid');
-          return true;
-        } else if (showError) {
-          phoneError.textContent = 'يرجى إدخال رقم هاتف صحيح (من 7 إلى 15 رقماً)';
-          phoneGroup.classList.add('is-invalid');
-          phoneGroup.classList.remove('is-valid');
-        }
-        return false;
-      }
-
-      function validateRestaurant(showError = true) {
-        const selected = getSelectedRestaurant();
-        if (selected) {
-          restaurantGroup.classList.remove('is-invalid');
-          return true;
-        } else if (showError) {
-          restaurantGroup.classList.add('is-invalid');
-        }
-        return false;
-      }
-
-      function showFormAlert(message) {
-        formAlertText.textContent = message;
-        formAlert.classList.add('is-visible');
-      }
-
-      function hideFormAlert() {
-        formAlert.classList.remove('is-visible');
-        formAlertText.textContent = '';
       }
 
       function triggerShake(el) {
-        el.classList.remove('shake');
+        el.classList.remove("shake");
         void el.offsetWidth;
-        el.classList.add('shake');
+        el.classList.add("shake");
       }
 
-      // تحقق فوري أثناء التفاعل
-      nameInput.addEventListener('input', () => {
-        if (touched.name) {
-          validateName(true);
-        } else if (nameInput.value.trim().split(/\s+/).filter((w) => w.length >= 2).length >= 3) {
-          validateName(true);
+      function showAlert(message) {
+        formAlertText.textContent = message;
+        formAlert.classList.add("is-visible");
+      }
+
+      function hideAlert() {
+        formAlert.classList.remove("is-visible");
+        formAlertText.textContent = "";
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("is-show");
+        }, 2600);
+      }
+
+      // دوال التحقق
+      function validateName(showError = true) {
+        const value = normalizeName(fullNameInput.value);
+        const words = value.split(" ").filter((w) => w.length >= 2);
+        const valid = words.length >= 3;
+
+        if (valid) {
+          nameGroup.classList.add("is-valid");
+          nameGroup.classList.remove("is-invalid");
+        } else if (showError) {
+          nameGroup.classList.remove("is-valid");
+          nameGroup.classList.add("is-invalid");
+        } else {
+          nameGroup.classList.remove("is-valid", "is-invalid");
         }
+        return valid;
+      }
+
+      function validatePhone(showError = true) {
+        const normalized = normalizeDigits(phoneInput.value).trim();
+        const digitsOnly = normalized.replace(/\D/g, "");
+        const valid = digitsOnly.length >= 7 && digitsOnly.length <= 15;
+
+        if (valid) {
+          phoneGroup.classList.add("is-valid");
+          phoneGroup.classList.remove("is-invalid");
+        } else if (showError) {
+          phoneGroup.classList.remove("is-valid");
+          phoneGroup.classList.add("is-invalid");
+        } else {
+          phoneGroup.classList.remove("is-valid", "is-invalid");
+        }
+        return valid;
+      }
+
+      function validateRestaurant(showError = true) {
+        const valid = Boolean(getSelectedRestaurant());
+        if (valid) {
+          restaurantGroup.classList.remove("is-invalid");
+        } else if (showError) {
+          restaurantGroup.classList.add("is-invalid");
+        }
+        return valid;
+      }
+
+      // تحقق حي أثناء الكتابة والاختيار
+      fullNameInput.addEventListener("blur", () => {
+        if (fullNameInput.value.trim()) validateName(true);
+      });
+      fullNameInput.addEventListener("input", () => {
+        hideAlert();
+        validateName(nameGroup.classList.contains("is-invalid"));
       });
 
-      nameInput.addEventListener('blur', () => {
-        if (nameInput.value.trim()) {
-          touched.name = true;
-          validateName(true);
-        }
+      phoneInput.addEventListener("blur", () => {
+        if (phoneInput.value.trim()) validatePhone(true);
       });
-
-      phoneInput.addEventListener('input', () => {
-        const converted = toStandardDigits(phoneInput.value);
-        if (converted !== phoneInput.value) {
-          phoneInput.value = converted;
-        }
-        if (touched.phone) {
-          validatePhone(true);
-        } else if (normalizePhone(phoneInput.value).replace(/\D/g, '').length >= 10) {
-          validatePhone(true);
-        }
-      });
-
-      phoneInput.addEventListener('blur', () => {
-        if (phoneInput.value.trim()) {
-          touched.phone = true;
-          validatePhone(true);
-        }
+      phoneInput.addEventListener("input", () => {
+        hideAlert();
+        validatePhone(phoneGroup.classList.contains("is-invalid"));
       });
 
       restaurantRadios.forEach((radio) => {
-        radio.addEventListener('change', () => {
-          touched.restaurant = true;
-          validateRestaurant(true);
+        radio.addEventListener("change", () => {
+          hideAlert();
+          validateRestaurant(false);
         });
       });
 
-      // =========================================
-      // توليد رمز تسجيل فريد وعرض شاشة النجاح
-      // =========================================
-      function generateRegCode() {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        let code = '';
-        for (let i = 0; i < 6; i++) {
-          code += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return `REG-${code}`;
-      }
-
-      function showSuccessScreen({ code, name, phone, restaurant, time, isDemo }) {
-        lastSubmittedCode = code;
-        receiptCode.textContent = code;
-        receiptName.textContent = name;
-        receiptPhone.textContent = phone;
-        receiptRestaurant.textContent = restaurant;
-        receiptTime.textContent = time;
-
-        if (isDemo) {
-          demoNote.classList.add('is-visible');
-        } else {
-          demoNote.classList.remove('is-visible');
-        }
-
-        formSection.classList.add('is-hidden');
-        successView.classList.add('is-active');
-      }
-
-      function setLoadingState(loading) {
+      function setLoading(loading) {
         submitBtn.disabled = loading;
-        if (loading) {
-          submitBtn.classList.add('is-loading');
-          btnText.textContent = 'جاري الإرسال وحفظ البيانات...';
-        } else {
-          submitBtn.classList.remove('is-loading');
-          btnText.textContent = 'تأكيد التسجيل';
-        }
+        submitBtn.classList.toggle("is-loading", loading);
+        btnText.textContent = loading ? "جاري التسجيل..." : "تأكيد التسجيل";
       }
 
-      // =========================================
-      // إرسال النموذج إلى Google Apps Script
-      // =========================================
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        hideFormAlert();
+      function replayCheckmarkAnimation() {
+        const svg = checkmarkWrap.innerHTML;
+        checkmarkWrap.innerHTML = "";
+        void checkmarkWrap.offsetWidth;
+        checkmarkWrap.innerHTML = svg;
+      }
 
-        touched.name = true;
-        touched.phone = true;
-        touched.restaurant = true;
+      function showSuccess({ regCode, fullName, phone, restaurant, timeText, isDemo }) {
+        currentRegCode = regCode;
+        receiptCodeEl.textContent = regCode;
+        receiptNameEl.textContent = fullName;
+        receiptPhoneEl.textContent = phone;
+        receiptRestaurantEl.textContent = restaurant;
+        receiptTimeEl.textContent = timeText;
+        demoNote.classList.toggle("is-visible", isDemo);
+
+        formSection.classList.add("is-hidden");
+        successView.classList.add("is-active");
+        replayCheckmarkAnimation();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // إرسال الاستمارة
+      registrationForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAlert();
 
         const isNameValid = validateName(true);
         const isPhoneValid = validatePhone(true);
         const isRestaurantValid = validateRestaurant(true);
 
-        if (!isNameValid) triggerShake(nameGroup);
-        if (!isPhoneValid) triggerShake(phoneGroup);
-        if (!isRestaurantValid) triggerShake(restaurantGroup);
-
         if (!isNameValid || !isPhoneValid || !isRestaurantValid) {
-          if (!isNameValid) nameInput.focus();
-          else if (!isPhoneValid) phoneInput.focus();
-          else restaurantRadios[0].focus();
+          if (!isNameValid) {
+            triggerShake(nameGroup);
+            fullNameInput.focus();
+          } else if (!isPhoneValid) {
+            triggerShake(phoneGroup);
+            phoneInput.focus();
+          } else {
+            triggerShake(restaurantGroup);
+            restaurantRadios[0]?.focus();
+          }
           return;
         }
 
-        const cleanName = nameInput.value.trim().replace(/\s+/g, ' ');
-        const cleanPhone = normalizePhone(phoneInput.value);
-        const chosenRestaurant = getSelectedRestaurant();
+        const fullName = normalizeName(fullNameInput.value);
+        const phone = normalizeDigits(phoneInput.value).trim();
+        const restaurant = getSelectedRestaurant();
         const regCode = generateRegCode();
         const honeypot = websiteInput.value.trim();
 
-        setLoadingState(true);
-
-        // وضع المعاينة التجريبي إذا لم يتم ربط SCRIPT_URL بعد
+        // وضع المعاينة التجريبي عند عدم ضبط الرابط
         if (!isConfigured()) {
-          setTimeout(() => {
-            showSuccessScreen({
-              code: regCode,
-              name: cleanName,
-              phone: cleanPhone,
-              restaurant: chosenRestaurant,
-              time: formatBaghdadDateTime(new Date()),
-              isDemo: true
-            });
-            setLoadingState(false);
-          }, 650);
+          showSuccess({
+            regCode,
+            fullName,
+            phone,
+            restaurant,
+            timeText: formatBaghdadNow(),
+            isDemo: true,
+          });
           return;
         }
 
-        const params = new URLSearchParams();
-        params.append('fullName', cleanName);
-        params.append('phone', cleanPhone);
-        params.append('restaurant', chosenRestaurant);
-        params.append('regCode', regCode);
-        params.append('website', honeypot);
-
-        // مهلة اتصال 20 ثانية لتجنب التعليق الدائم
+        // الإرسال الفعلي إلى Google Apps Script
+        setLoading(true);
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 20000);
 
         try {
-          const response = await fetch(SCRIPT_URL.trim(), {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-            },
-            body: params.toString(),
-            redirect: 'follow',
-            signal: controller.signal
+          const payload = new URLSearchParams({
+            fullName,
+            phone,
+            restaurant,
+            regCode,
+            website: honeypot,
           });
 
-          const data = await response.json();
+          const response = await fetch(SCRIPT_URL.trim(), {
+            method: "POST",
+            redirect: "follow",
+            body: payload,
+            signal: controller.signal,
+          });
 
-          if (data && data.status === 'success') {
-            showSuccessScreen({
-              code: data.regCode || regCode,
-              name: data.fullName || cleanName,
-              phone: data.phone || cleanPhone,
-              restaurant: data.restaurant || chosenRestaurant,
-              time: data.timestamp || formatBaghdadDateTime(new Date()),
-              isDemo: false
+          const rawText = await response.text();
+          let data;
+          try {
+            data = JSON.parse(rawText);
+          } catch {
+            if (rawText.trim().startsWith("<")) {
+              throw new Error(
+                "تعذر حفظ البيانات: تأكد من أن رابط النشر مخصص لـ «أي شخص (Anyone)»."
+              );
+            }
+            throw new Error("استجابة غير متوقعة من الخادم. يرجى المحاولة مرة أخرى.");
+          }
+
+          if (data && data.status === "success") {
+            showSuccess({
+              regCode: data.regCode || regCode,
+              fullName,
+              phone,
+              restaurant: data.restaurant || restaurant,
+              timeText: formatBaghdadNow(),
+              isDemo: false,
             });
           } else {
-            const msg = (data && data.message)
-              ? data.message
-              : 'تعذّر حفظ البيانات حالياً. يرجى المحاولة مرة أخرى.';
-            showFormAlert(msg);
+            showAlert(
+              (data && data.message) || "حدث خطأ أثناء حفظ البيانات. يرجى المحاولة مرة أخرى."
+            );
           }
         } catch (err) {
-          if (err && err.name === 'AbortError') {
-            showFormAlert('انتهت مهلة الاتصال بالخادم (20 ثانية). يرجى التحقق من سرعة الإنترنت والمحاولة مجدداً.');
+          if (err && err.name === "AbortError") {
+            showAlert("انتهت مهلة الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.");
           } else {
-            showFormAlert(
-              'تعذّر الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت والمحاولة مجدداً، والتأكد من نشر تطبيق Google Apps Script بصلاحية الوصول "أي شخص" (Anyone).'
+            showAlert(
+              (err && err.message) || "تعذر الاتصال بالخادم. يرجى المحاولة مرة أخرى."
             );
           }
         } finally {
           clearTimeout(timeoutId);
-          setLoadingState(false);
+          setLoading(false);
         }
       });
 
-      // تسجيل شخص آخر
-      newRegBtn.addEventListener('click', () => {
-        form.reset();
-        hideFormAlert();
-        touched = { name: false, phone: false, restaurant: false };
-        nameGroup.classList.remove('is-valid', 'is-invalid');
-        phoneGroup.classList.remove('is-valid', 'is-invalid');
-        restaurantGroup.classList.remove('is-invalid');
-        copyBtnText.textContent = 'نسخ الرمز';
+      // زر تسجيل شخص آخر
+      newRegBtn.addEventListener("click", () => {
+        registrationForm.reset();
+        nameGroup.classList.remove("is-valid", "is-invalid");
+        phoneGroup.classList.remove("is-valid", "is-invalid");
+        restaurantGroup.classList.remove("is-invalid");
+        hideAlert();
 
-        successView.classList.remove('is-active');
-        formSection.classList.remove('is-hidden');
-        nameInput.focus();
+        successView.classList.remove("is-active");
+        formSection.classList.remove("is-hidden");
+        fullNameInput.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      // نسخ رمز التسجيل مع fallback متوافق مع جميع المتصفحات و iFrame
-      copyBtn.addEventListener('click', async () => {
-        if (!lastSubmittedCode) return;
-
-        let copied = false;
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(lastSubmittedCode);
-            copied = true;
-          } catch (e) {
-            copied = false;
+      // زر نسخ رمز التسجيل (مع بديل متوافق مع متصفحات واتساب وتيليجرام)
+      copyBtn.addEventListener("click", async () => {
+        if (!currentRegCode) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(currentRegCode);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = currentRegCode;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            temp.remove();
           }
-        }
-
-        if (!copied) {
-          const textarea = document.createElement('textarea');
-          textarea.value = lastSubmittedCode;
-          textarea.style.position = 'fixed';
-          textarea.style.opacity = '0';
-          document.body.appendChild(textarea);
-          textarea.select();
-          try {
-            copied = document.execCommand('copy');
-          } catch (e) {
-            copied = false;
-          } finally {
-            document.body.removeChild(textarea);
-          }
-        }
-
-        if (copied) {
-          copyBtnText.textContent = 'تم النسخ ✓';
-          showToast('تم نسخ رمز التسجيل');
-          clearTimeout(copyResetTimer);
-          copyResetTimer = setTimeout(() => {
-            copyBtnText.textContent = 'نسخ الرمز';
-          }, 2200);
-        } else {
-          showToast('تعذّر نسخ الرمز');
+          showToast("تم نسخ رمز التسجيل ✓");
+        } catch {
+          showToast("تعذر النسخ، انسخ الرمز يدوياً");
         }
       });
     })();
