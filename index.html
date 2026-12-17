@@ -249,6 +249,14 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
+    .icon-badge.is-lookup {
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      color: #08121f;
+      box-shadow:
+        0 14px 30px -10px rgba(56, 189, 248, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
     .icon-badge svg {
       width: 28px;
       height: 28px;
@@ -378,6 +386,20 @@
     .phone-input::placeholder {
       text-align: right;
       letter-spacing: 0.02em;
+    }
+
+    /* حقل رمز التسجيل */
+    .code-input {
+      direction: ltr;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+    }
+
+    .code-input::placeholder {
+      letter-spacing: 0.08em;
+      font-weight: 600;
     }
 
     /* حالات التحقق للحقول النصية */
@@ -698,6 +720,98 @@
 
     @keyframes spin {
       to { transform: rotate(360deg); }
+    }
+
+    /* =========================================
+       رابط وزر تعديل تسجيل سابق برمز التسجيل
+       ========================================= */
+    .lookup-entry {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-section.is-editing .lookup-entry {
+      display: none;
+    }
+
+    .lookup-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .lookup-divider::before,
+    .lookup-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    .lookup-trigger-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e2e8f0;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .lookup-trigger-btn:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.07);
+      color: #fcd34d;
+    }
+
+    .lookup-trigger-btn:active {
+      transform: scale(0.985);
+    }
+
+    .lookup-section {
+      display: none;
+      flex-direction: column;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .lookup-section.is-active {
+      display: flex;
+    }
+
+    .lookup-back-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .lookup-back-btn:hover {
+      border-color: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     /* =========================================
@@ -1395,6 +1509,137 @@
             </svg>
           </button>
         </form>
+
+        <!-- مدخل التعديل الآمن برمز التسجيل -->
+        <div class="lookup-entry">
+          <div class="lookup-divider">
+            <span>مسجّل مسبقاً؟</span>
+          </div>
+          <button type="button" class="lookup-trigger-btn" id="openLookupBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7.5" cy="15.5" r="5.5" />
+              <path d="m21 2-9.6 9.6" />
+              <path d="m15.5 7.5 3 3L22 7l-3-3" />
+            </svg>
+            تعديل برمز التسجيل (REG-XXXXXX)
+          </button>
+        </div>
+      </div>
+
+      <!-- قسم البحث والتحقق برمز التسجيل ورقم الهاتف -->
+      <div class="lookup-section" id="lookupSection">
+        <header class="card-header">
+          <div class="portal-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>تحقق آمن من التسجيل</span>
+          </div>
+
+          <div class="icon-badge is-lookup" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <h2 class="card-title">تعديل برمز التسجيل</h2>
+          <p class="card-subtitle">أدخل رمز تسجيلك ورقم الهاتف الذي سجّلت به للتأكد من أنك صاحب التسجيل</p>
+        </header>
+
+        <form class="form-view" id="lookupForm" novalidate>
+          <div class="form-alert" id="lookupAlert" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="lookupAlertText"></span>
+          </div>
+
+          <div class="field-group" id="lookupCodeGroup">
+            <label class="field-label" for="lookupCode">
+              رمز التسجيل
+              <span class="required-dot" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="lookupCode"
+                name="lookupCode"
+                class="field-input code-input"
+                placeholder="REG-XXXXXX"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                required
+                aria-required="true"
+                aria-describedby="lookupCodeError"
+              />
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="7.5" cy="15.5" r="5.5" />
+                <path d="m21 2-9.6 9.6" />
+                <path d="m15.5 7.5 3 3L22 7l-3-3" />
+              </svg>
+              <svg class="status-icon valid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <svg class="status-icon invalid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <p class="error-msg" id="lookupCodeError" role="alert">
+              يرجى إدخال رمز تسجيل صحيح بصيغة REG-XXXXXX
+            </p>
+          </div>
+
+          <div class="field-group" id="lookupPhoneGroup">
+            <label class="field-label" for="lookupPhone">
+              رقم الهاتف المسجّل به
+              <span class="required-dot" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="tel"
+                id="lookupPhone"
+                name="lookupPhone"
+                class="field-input phone-input"
+                placeholder="0770 123 4567"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+                aria-required="true"
+                aria-describedby="lookupPhoneError"
+              />
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <svg class="status-icon valid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <svg class="status-icon invalid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <p class="error-msg" id="lookupPhoneError" role="alert">
+              يرجى إدخال رقم الهاتف الذي سجّلت به
+            </p>
+          </div>
+
+          <button type="submit" class="submit-btn" id="lookupSubmitBtn">
+            <span class="btn-text">فتح التسجيل للتعديل</span>
+            <span class="spinner" aria-hidden="true"></span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+          </button>
+
+          <button type="button" class="lookup-back-btn" id="backFromLookupBtn">
+            العودة إلى استمارة التسجيل
+          </button>
+        </form>
       </div>
 
       <!-- قسم النجاح / المسجّل مسبقاً / الإيصال -->
@@ -1508,6 +1753,7 @@
 
       // عناصر الصفحة
       const formSection = document.getElementById("formSection");
+      const lookupSection = document.getElementById("lookupSection");
       const successView = document.getElementById("successView");
       const successTitleEl = document.getElementById("successTitle");
       const successSubtitleEl = document.getElementById("successSubtitle");
@@ -1526,6 +1772,19 @@
       const newRegBtn = document.getElementById("newRegBtn");
       const copyBtn = document.getElementById("copyBtn");
       const toast = document.getElementById("toast");
+
+      // عناصر البحث برمز التسجيل
+      const openLookupBtn = document.getElementById("openLookupBtn");
+      const backFromLookupBtn = document.getElementById("backFromLookupBtn");
+      const lookupForm = document.getElementById("lookupForm");
+      const lookupAlert = document.getElementById("lookupAlert");
+      const lookupAlertText = document.getElementById("lookupAlertText");
+      const lookupCodeGroup = document.getElementById("lookupCodeGroup");
+      const lookupPhoneGroup = document.getElementById("lookupPhoneGroup");
+      const lookupCodeInput = document.getElementById("lookupCode");
+      const lookupPhoneInput = document.getElementById("lookupPhone");
+      const lookupSubmitBtn = document.getElementById("lookupSubmitBtn");
+      const lookupBtnText = lookupSubmitBtn.querySelector(".btn-text");
 
       const nameGroup = document.getElementById("nameGroup");
       const phoneGroup = document.getElementById("phoneGroup");
@@ -1553,6 +1812,14 @@
         setupBanner.classList.add("is-visible");
       }
 
+      // التنقل المنظّم بين واجهات البطاقة الثلاث
+      function showView(view) {
+        formSection.classList.toggle("is-hidden", view !== "form");
+        lookupSection.classList.toggle("is-active", view === "lookup");
+        successView.classList.toggle("is-active", view === "success");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
       // دوال حفظ واسترجاع التسجيل في ذاكرة المتصفح
       function saveRegistration(record) {
         try {
@@ -1578,7 +1845,32 @@
       function exitEditMode() {
         editingRegCode = null;
         editBanner.classList.remove("is-visible");
+        formSection.classList.remove("is-editing");
         btnText.textContent = "تأكيد التسجيل";
+      }
+
+      function openEditMode(record) {
+        if (!record || !record.regCode) return;
+
+        editingRegCode = record.regCode;
+        editBannerCode.textContent = record.regCode;
+        editBanner.classList.add("is-visible");
+        formSection.classList.add("is-editing");
+        btnText.textContent = "حفظ التعديل";
+
+        fullNameInput.value = record.fullName || "";
+        phoneInput.value = record.phone || "";
+        restaurantRadios.forEach((r) => {
+          r.checked = r.value === record.restaurant;
+        });
+
+        hideAlert();
+        validateName(true);
+        validatePhone(true);
+        validateRestaurant(false);
+
+        showView("form");
+        fullNameInput.focus();
       }
 
       // تحويل الأرقام العربية والفارسية إلى إنجليزية
@@ -1586,6 +1878,17 @@
         return String(str || "")
           .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
           .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+      }
+
+      function normalizeRegCode(raw) {
+        let code = normalizeDigits(raw)
+          .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "")
+          .replace(/\s+/g, "")
+          .toUpperCase();
+        if (/^[A-Z0-9]{6}$/.test(code)) {
+          code = "REG-" + code;
+        }
+        return code;
       }
 
       function normalizePhone(str) {
@@ -1645,6 +1948,16 @@
         formAlertText.textContent = "";
       }
 
+      function showLookupAlert(message) {
+        lookupAlertText.textContent = message;
+        lookupAlert.classList.add("is-visible");
+      }
+
+      function hideLookupAlert() {
+        lookupAlert.classList.remove("is-visible");
+        lookupAlertText.textContent = "";
+      }
+
       function showToast(message) {
         toast.textContent = message;
         toast.classList.add("is-show");
@@ -1679,7 +1992,7 @@
         }
       }
 
-      // دوال التحقق
+      // دوال التحقق للاستمارة الرئيسية
       function validateName(showError = true) {
         const value = normalizeName(fullNameInput.value);
         const words = value.split(" ").filter((w) => w.length >= 2);
@@ -1732,6 +2045,37 @@
         return valid;
       }
 
+      // دوال التحقق لشاشة البحث بالرمز
+      function validateLookupCode(showError = true) {
+        const code = normalizeRegCode(lookupCodeInput.value);
+        const valid = /^REG-[A-Z0-9]{6}$/.test(code);
+        if (valid) {
+          lookupCodeGroup.classList.add("is-valid");
+          lookupCodeGroup.classList.remove("is-invalid");
+        } else if (showError) {
+          lookupCodeGroup.classList.remove("is-valid");
+          lookupCodeGroup.classList.add("is-invalid");
+        } else {
+          lookupCodeGroup.classList.remove("is-valid", "is-invalid");
+        }
+        return valid;
+      }
+
+      function validateLookupPhone(showError = true) {
+        const digits = normalizePhone(lookupPhoneInput.value);
+        const valid = digits.length >= 7;
+        if (valid) {
+          lookupPhoneGroup.classList.add("is-valid");
+          lookupPhoneGroup.classList.remove("is-invalid");
+        } else if (showError) {
+          lookupPhoneGroup.classList.remove("is-valid");
+          lookupPhoneGroup.classList.add("is-invalid");
+        } else {
+          lookupPhoneGroup.classList.remove("is-valid", "is-invalid");
+        }
+        return valid;
+      }
+
       // تحقق حي أثناء الكتابة والاختيار
       fullNameInput.addEventListener("blur", () => {
         if (fullNameInput.value.trim()) validateName(true);
@@ -1756,6 +2100,22 @@
         });
       });
 
+      lookupCodeInput.addEventListener("blur", () => {
+        if (lookupCodeInput.value.trim()) validateLookupCode(true);
+      });
+      lookupCodeInput.addEventListener("input", () => {
+        hideLookupAlert();
+        validateLookupCode(lookupCodeGroup.classList.contains("is-invalid"));
+      });
+
+      lookupPhoneInput.addEventListener("blur", () => {
+        if (lookupPhoneInput.value.trim()) validateLookupPhone(true);
+      });
+      lookupPhoneInput.addEventListener("input", () => {
+        hideLookupAlert();
+        validateLookupPhone(lookupPhoneGroup.classList.contains("is-invalid"));
+      });
+
       function setLoading(loading) {
         submitBtn.disabled = loading;
         submitBtn.classList.toggle("is-loading", loading);
@@ -1764,6 +2124,12 @@
         } else {
           btnText.textContent = editingRegCode ? "حفظ التعديل" : "تأكيد التسجيل";
         }
+      }
+
+      function setLookupLoading(loading) {
+        lookupSubmitBtn.disabled = loading;
+        lookupSubmitBtn.classList.toggle("is-loading", loading);
+        lookupBtnText.textContent = loading ? "جاري التحقق..." : "فتح التسجيل للتعديل";
       }
 
       function replayCheckmarkAnimation() {
@@ -1797,13 +2163,11 @@
         demoNote.classList.toggle("is-visible", Boolean(isDemo));
         checkmarkWrap.classList.toggle("is-duplicate", Boolean(isDuplicate));
 
-        formSection.classList.add("is-hidden");
-        successView.classList.add("is-active");
+        showView("success");
         replayCheckmarkAnimation();
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      // إرسال الاستمارة (تسجيل جديد أو تعديل أو فحص التكرار)
+      // إرسال الاستمارة (تسجيل جديد أو تعديل)
       registrationForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         hideAlert();
@@ -1948,31 +2312,131 @@
         }
       });
 
-      // زر تعديل التسجيل
+      // فتح شاشة تعديل تسجيل سابق برمز التسجيل
+      openLookupBtn.addEventListener("click", () => {
+        hideLookupAlert();
+        lookupCodeGroup.classList.remove("is-valid", "is-invalid");
+        lookupPhoneGroup.classList.remove("is-valid", "is-invalid");
+        if (phoneInput.value.trim() && !lookupPhoneInput.value.trim()) {
+          lookupPhoneInput.value = phoneInput.value.trim();
+          validateLookupPhone(false);
+        }
+        showView("lookup");
+        lookupCodeInput.focus();
+      });
+
+      backFromLookupBtn.addEventListener("click", () => {
+        hideLookupAlert();
+        showView("form");
+      });
+
+      // التحقق من رمز التسجيل ورقم الهاتف لجلب البيانات وفتح التعديل
+      lookupForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideLookupAlert();
+
+        const isCodeValid = validateLookupCode(true);
+        const isPhoneValid = validateLookupPhone(true);
+        if (!isCodeValid || !isPhoneValid) {
+          if (!isCodeValid) {
+            triggerShake(lookupCodeGroup);
+            lookupCodeInput.focus();
+          } else {
+            triggerShake(lookupPhoneGroup);
+            lookupPhoneInput.focus();
+          }
+          return;
+        }
+
+        const regCode = normalizeRegCode(lookupCodeInput.value);
+        const phone = normalizePhone(lookupPhoneInput.value);
+
+        // وضع المعاينة التجريبي
+        if (!isConfigured()) {
+          const saved = loadSavedRegistration();
+          if (
+            saved &&
+            normalizeRegCode(saved.regCode) === regCode &&
+            normalizePhone(saved.phone) === phone
+          ) {
+            openEditMode(saved);
+            showToast("تم العثور على تسجيلك — يمكنك التعديل الآن ✓");
+          } else {
+            showLookupAlert("رمز التسجيل أو رقم الهاتف غير مطابق لأي تسجيل محفوظ.");
+          }
+          return;
+        }
+
+        setLookupLoading(true);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+        try {
+          const payload = new URLSearchParams({
+            action: "lookup",
+            regCode,
+            phone,
+            website: "",
+          });
+
+          const response = await fetch(SCRIPT_URL.trim(), {
+            method: "POST",
+            redirect: "follow",
+            body: payload,
+            signal: controller.signal,
+          });
+
+          const rawText = await response.text();
+          let data;
+          try {
+            data = JSON.parse(rawText);
+          } catch {
+            if (rawText.trim().startsWith("<")) {
+              throw new Error(
+                "تعذر التحقق: تأكد من أن رابط النشر مخصص لـ «أي شخص (Anyone)»."
+              );
+            }
+            throw new Error("استجابة غير متوقعة من الخادم. يرجى المحاولة مرة أخرى.");
+          }
+
+          if (data && data.status === "found") {
+            const foundRecord = {
+              regCode: data.regCode || regCode,
+              fullName: data.fullName || "",
+              phone: data.phone || phone,
+              restaurant: data.restaurant || "",
+              timeText: data.timestamp || "",
+              isDemo: false,
+            };
+            saveRegistration(foundRecord);
+            lookupForm.reset();
+            openEditMode(foundRecord);
+            showToast("تم العثور على تسجيلك — يمكنك التعديل الآن ✓");
+          } else {
+            showLookupAlert(
+              (data && data.message) || "رمز التسجيل أو رقم الهاتف غير مطابق لأي تسجيل محفوظ."
+            );
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            showLookupAlert("انتهت مهلة الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.");
+          } else {
+            showLookupAlert(
+              (err && err.message) || "تعذر الاتصال بالخادم. يرجى المحاولة مرة أخرى."
+            );
+          }
+        } finally {
+          clearTimeout(timeoutId);
+          setLookupLoading(false);
+        }
+      });
+
+      // زر تعديل التسجيل من شاشة الإيصال
       editRegBtn.addEventListener("click", () => {
         const saved = loadSavedRegistration();
-        if (!saved || !saved.regCode) return;
-
-        editingRegCode = saved.regCode;
-        editBannerCode.textContent = saved.regCode;
-        editBanner.classList.add("is-visible");
-        btnText.textContent = "حفظ التعديل";
-
-        fullNameInput.value = saved.fullName || "";
-        phoneInput.value = saved.phone || "";
-        restaurantRadios.forEach((r) => {
-          r.checked = r.value === saved.restaurant;
-        });
-
-        hideAlert();
-        validateName(true);
-        validatePhone(true);
-        validateRestaurant(false);
-
-        successView.classList.remove("is-active");
-        formSection.classList.remove("is-hidden");
-        fullNameInput.focus();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (saved && saved.regCode) {
+          openEditMode(saved);
+        }
       });
 
       // زر إلغاء التعديل والرجوع للإيصال
@@ -1987,16 +2451,18 @@
       // زر تسجيل شخص آخر
       newRegBtn.addEventListener("click", () => {
         registrationForm.reset();
+        lookupForm.reset();
         nameGroup.classList.remove("is-valid", "is-invalid");
         phoneGroup.classList.remove("is-valid", "is-invalid");
         restaurantGroup.classList.remove("is-invalid");
+        lookupCodeGroup.classList.remove("is-valid", "is-invalid");
+        lookupPhoneGroup.classList.remove("is-valid", "is-invalid");
         exitEditMode();
         hideAlert();
+        hideLookupAlert();
 
-        successView.classList.remove("is-active");
-        formSection.classList.remove("is-hidden");
+        showView("form");
         fullNameInput.focus();
-        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       // زر نسخ رمز التسجيل (مع بديل متوافق مع متصفحات واتساب وتيليجرام)
