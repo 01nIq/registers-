@@ -1333,21 +1333,19 @@
       // ضع رابط تطبيق الويب من Google Apps Script هنا (ينتهي بـ /exec)
       // مثال: 'https://script.google.com/macros/s/AKfycbx.../exec'
       // =========================================================================
-      const SCRIPT_URL = "https://script.google.com/a/macros/student.uobabylon.edu.iq/s/AKfycbx7_ngRWmGB7CJM6XtYk28m5VqjTAZoZgJCMAG70rnOiO3k_XHCCLggQENI4dIz7LQ/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaf4yzKek_BgAKJDH8G9kz-IhbZfki1OGD7zOLT1HF3Y8c-IwSyRdd3E-tfXKFgH1X/exec";
 
       (() => {
         const THEME_KEY = "arabic_reg_theme_v1";
 
         // دالة التحقق من إعداد رابط Google Apps Script
         function isConfigured() {
-          return (
-            typeof SCRIPT_URL === "string" &&
-            SCRIPT_URL.trim().startsWith("https://script.google.com/") &&
-            !SCRIPT_URL.includes(
-              "https://script.google.com/a/macros/student.uobabylon.edu.iq/s/AKfycbx7_ngRWmGB7CJM6XtYk28m5VqjTAZoZgJCMAG70rnOiO3k_XHCCLggQENI4dIz7LQ/exec"
-            )
-          );
-        }
+  return (
+    typeof SCRIPT_URL === "string" &&
+    SCRIPT_URL.trim().startsWith("https://script.google.com/") &&
+    !SCRIPT_URL.includes("PUT_YOUR_WEB_APP_URL_HERE")
+  );
+}
 
         // عناصر الصفحة
         const htmlEl = document.documentElement;
