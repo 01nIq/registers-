@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>استمارة التسجيل</title>
+    <!-- خط القاهرة العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =========================================
+       متغيرات الألوان والهوية البصرية
+       ========================================= */
+      :root {
+        --bg-base: #f4f7fb;
+        --bg-gradient-1: rgba(15, 118, 110, 0.12);
+        --bg-gradient-2: rgba(14, 165, 233, 0.11);
+        --bg-gradient-3: rgba(99, 102, 241, 0.08);
+
+        --card-bg: rgba(255, 255, 255, 0.92);
+        --card-border: rgba(226, 232, 240, 0.9);
+        --card-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.09),
+          0 8px 20px -8px rgba(15, 23, 42, 0.04);
+
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+
+        --input-bg: #f8fafc;
+        --input-bg-focus: #ffffff;
+        --input-border: #e2e8f0;
+        --input-border-hover: #cbd5e1;
+
+        --accent-start: #0f766e;
+        --accent-end: #0d9488;
+        --accent-solid: #0d9488;
+        --accent-soft: rgba(13, 148, 136, 0.1);
+        --accent-ring: rgba(13, 148, 136, 0.22);
+
+        --success: #10b981;
+        --success-soft: rgba(16, 185, 129, 0.12);
+        --error: #e11d48;
+        --error-soft: rgba(225, 29, 72, 0.1);
+
+        --surface-subtle: #f1f5f9;
+        --divider: #e2e8f0;
+        --amber-bg: rgba(245, 158, 11, 0.12);
+        --amber-border: rgba(245, 158, 11, 0.35);
+        --amber-text: #92400e;
+        --radius-card: 24px;
+        --radius-input: 14px;
+        --radius-btn: 14px;
+      }
+
+      /* ألوان الوضع الليلي */
+      html.dark {
+        --bg-base: #0b1120;
+        --bg-gradient-1: rgba(20, 184, 166, 0.14);
+        --bg-gradient-2: rgba(56, 189, 248, 0.1);
+        --bg-gradient-3: rgba(99, 102, 241, 0.1);
+
+        --card-bg: rgba(15, 23, 42, 0.88);
+        --card-border: rgba(51, 65, 85, 0.65);
+        --card-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.55),
+          0 8px 20px -8px rgba(0, 0, 0, 0.35);
+
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+
+        --input-bg: rgba(30, 41, 59, 0.72);
+        --input-bg-focus: rgba(30, 41, 59, 1);
+        --input-border: #334155;
+        --input-border-hover: #475569;
+
+        --accent-start: #14b8a6;
+        --accent-end: #0d9488;
+        --accent-solid: #2dd4bf;
+        --accent-soft: rgba(45, 212, 191, 0.12);
+        --accent-ring: rgba(45, 212, 191, 0.24);
+
+        --surface-subtle: rgba(30, 41, 59, 0.7);
+        --divider: #1e293b;
+        --amber-bg: rgba(245, 158, 11, 0.14);
+        --amber-border: rgba(245, 158, 11, 0.35);
+        --amber-text: #fcd34d;
+      }
+
+      /* =========================================
+       الإعدادات الأساسية والخلفية الهادئة
+       ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Cairo", system-ui, -apple-system, sans-serif;
+        background-color: var(--bg-base);
+        color: var(--text-primary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px 48px;
+        position: relative;
+        overflow-x: hidden;
+        transition: background-color 0.35s ease, color 0.35s ease;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* هالات ضوئية ناعمة في الخلفية */
+      .ambient-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(72px);
+        opacity: 0.9;
+        animation: floatOrb 18s ease-in-out infinite alternate;
+      }
+
+      .orb-1 {
+        width: 420px;
+        height: 420px;
+        top: -120px;
+        right: -80px;
+        background: var(--bg-gradient-1);
+      }
+
+      .orb-2 {
+        width: 380px;
+        height: 380px;
+        bottom: -100px;
+        left: -80px;
+        background: var(--bg-gradient-2);
+        animation-delay: -6s;
+      }
+
+      .orb-3 {
+        width: 300px;
+        height: 300px;
+        top: 45%;
+        left: 55%;
+        transform: translate(-50%, -50%);
+        background: var(--bg-gradient-3);
+        animation-delay: -11s;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          transform: translate(-24px, 20px) scale(1.06);
+        }
+      }
+
+      /* =========================================
+       زر تبديل الوضع الليلي / النهاري
+       ========================================= */
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 20;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--card-border);
+        background: var(--card-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: var(--text-primary);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        transition: transform 0.2s ease, border-color 0.25s ease,
+          background-color 0.25s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent-solid);
+      }
+
+      .theme-toggle:active {
+        transform: scale(0.95);
+      }
+
+      .theme-toggle svg {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.35s ease;
+      }
+
+      .icon-sun {
+        display: none;
+      }
+      html.dark .icon-sun {
+        display: block;
+      }
+      html.dark .icon-moon {
+        display: none;
+      }
+
+      /* =========================================
+       الحاوية الرئيسية والبطاقة
+       ========================================= */
+      .page-wrapper {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 460px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .card {
+        width: 100%;
+        background: var(--card-bg);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--card-shadow);
+        padding: 36px 32px 32px;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.35s ease, border-color 0.35s ease,
+          box-shadow 0.35s ease;
+        animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* شريط علوي رفيع متدرج يمنح البطاقة لمسة فخمة */
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-end),
+          var(--accent-start),
+          #0ea5e9
+        );
+      }
+
+      @keyframes cardEnter {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* =========================================
+       رأس البطاقة
+       ========================================= */
+      .card-header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .icon-badge {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 16px;
+        border-radius: 18px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-start),
+          var(--accent-end)
+        );
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 26px -8px rgba(13, 148, 136, 0.48);
+      }
+
+      .icon-badge svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .card-title {
+        font-size: 1.55rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+        margin-bottom: 6px;
+      }
+
+      .card-subtitle {
+        font-size: 0.94rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        line-height: 1.55;
+      }
+
+      /* =========================================
+       حقول النموذج
+       ========================================= */
+      .form-view {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .field-label {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .required-dot {
+        color: var(--error);
+        font-size: 1rem;
+        line-height: 1;
+      }
+
+      .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 14px;
+        width: 20px;
+        height: 20px;
+        color: var(--text-muted);
+        pointer-events: none;
+        transition: color 0.2s ease;
+      }
+
+      .status-icon {
+        position: absolute;
+        left: 14px;
+        width: 20px;
+        height: 20px;
+        opacity: 0;
+        transform: scale(0.7);
+        pointer-events: none;
+        transition: opacity 0.2s ease,
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .status-icon.valid {
+        color: var(--success);
+      }
+
+      .status-icon.invalid {
+        color: var(--error);
+      }
+
+      .field-input {
+        width: 100%;
+        height: 52px;
+        padding: 0 44px 0 44px;
+        font-family: "Cairo", sans-serif;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        background-color: var(--input-bg);
+        border: 1.5px solid var(--input-border);
+        border-radius: var(--radius-input);
+        outline: none;
+        transition: border-color 0.2s ease, background-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .field-input::placeholder {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .field-input:hover {
+        border-color: var(--input-border-hover);
+      }
+
+      .field-input:focus {
+        background-color: var(--input-bg-focus);
+        border-color: var(--accent-solid);
+        box-shadow: 0 0 0 4px var(--accent-ring);
+      }
+
+      .field-input:focus ~ .input-icon {
+        color: var(--accent-solid);
+      }
+
+      /* محاذاة أنيقة لرقم الهاتف */
+      .phone-input {
+        direction: ltr;
+        text-align: right;
+        unicode-bidi: plaintext;
+        letter-spacing: 0.03em;
+      }
+
+      .phone-input::placeholder {
+        text-align: right;
+        letter-spacing: 0.02em;
+      }
+
+      /* حالات التحقق */
+      .field-group.is-valid .field-input {
+        border-color: var(--success);
+        background-color: var(--input-bg-focus);
+      }
+      .field-group.is-valid .field-input:focus {
+        box-shadow: 0 0 0 4px var(--success-soft);
+      }
+      .field-group.is-valid .input-icon {
+        color: var(--success);
+      }
+      .field-group.is-valid .status-icon.valid {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .field-group.is-invalid .field-input {
+        border-color: var(--error);
+        background-color: var(--input-bg-focus);
+      }
+      .field-group.is-invalid .field-input:focus {
+        box-shadow: 0 0 0 4px var(--error-soft);
+      }
+      .field-group.is-invalid .input-icon {
+        color: var(--error);
+      }
+      .field-group.is-invalid .status-icon.invalid {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .error-msg {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--error);
+        min-height: 0;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: max-height 0.25s ease, opacity 0.2s ease,
+          margin-top 0.2s ease;
+      }
+
+      .field-group.is-invalid .error-msg {
+        max-height: 44px;
+        opacity: 1;
+        margin-top: 2px;
+      }
+
+      /* حركة اهتزاز خفيفة عند الخطأ */
+      @keyframes gentleShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-5px);
+        }
+        40%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      .shake {
+        animation: gentleShake 0.35s ease;
+      }
+
+      /* =========================================
+       زر الإرسال
+       ========================================= */
+      .submit-btn {
+        width: 100%;
+        height: 52px;
+        margin-top: 6px;
+        border: none;
+        border-radius: var(--radius-btn);
+        background: linear-gradient(
+          135deg,
+          var(--accent-start),
+          var(--accent-end)
+        );
+        color: #ffffff;
+        font-family: "Cairo", sans-serif;
+        font-size: 1.02rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 12px 24px -10px rgba(13, 148, 136, 0.55);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .submit-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 28px -10px rgba(13, 148, 136, 0.65);
+      }
+
+      .submit-btn:active:not(:disabled) {
+        transform: translateY(0) scale(0.985);
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.85;
+        cursor: wait;
+      }
+
+      .submit-btn .btn-arrow {
+        width: 19px;
+        height: 19px;
+        transition: transform 0.25s ease;
+      }
+
+      .submit-btn:hover:not(:disabled) .btn-arrow {
+        transform: translateX(-4px);
+      }
+
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border: 2.5px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+
+      .submit-btn.is-loading .spinner {
+        display: inline-block;
+      }
+
+      .submit-btn.is-loading .btn-arrow {
+        display: none;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* =========================================
+       شاشة النجاح (الإيصال)
+       ========================================= */
+      .success-view {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .success-view.is-active {
+        display: flex;
+      }
+
+      .form-section.is-hidden {
+        display: none;
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* أنيميشن علامة الصح SVG */
+      .checkmark-wrap {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 16px;
+      }
+
+      .checkmark-svg {
+        width: 76px;
+        height: 76px;
+        display: block;
+      }
+
+      .checkmark-circle {
+        stroke: var(--success);
+        stroke-width: 3;
+        fill: var(--success-soft);
+        stroke-dasharray: 166;
+        stroke-dashoffset: 166;
+        animation: strokeDraw 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+      }
+
+      .checkmark-check {
+        stroke: var(--success);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: strokeDraw 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.4s forwards;
+      }
+
+      @keyframes strokeDraw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .success-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+      }
+
+      .success-subtitle {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+      }
+
+      /* بطاقة الملخص / الإيصال */
+      .receipt {
+        width: 100%;
+        background: var(--surface-subtle);
+        border: 1px solid var(--divider);
+        border-radius: 16px;
+        padding: 16px 18px;
+        text-align: right;
+        margin-bottom: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .receipt-code-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed var(--divider);
+      }
+
+      .receipt-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--accent-soft);
+        color: var(--accent-solid);
+        font-size: 0.85rem;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        direction: ltr;
+      }
+
+      .receipt-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.9rem;
+      }
+
+      .receipt-key {
+        color: var(--text-secondary);
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .receipt-val {
+        color: var(--text-primary);
+        font-weight: 700;
+        text-align: left;
+        word-break: break-word;
+      }
+
+      .receipt-val.ltr {
+        direction: ltr;
+      }
+
+      .success-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .btn-secondary {
+        height: 46px;
+        border-radius: 12px;
+        border: 1.5px solid var(--input-border);
+        background: var(--card-bg);
+        color: var(--text-primary);
+        font-family: "Cairo", sans-serif;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        transition: border-color 0.2s ease, background-color 0.2s ease,
+          transform 0.15s ease;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent-solid);
+        color: var(--accent-solid);
+      }
+
+      .btn-secondary:active {
+        transform: scale(0.97);
+      }
+
+      .btn-primary-sm {
+        height: 46px;
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(
+          135deg,
+          var(--accent-start),
+          var(--accent-end)
+        );
+        color: #ffffff;
+        font-family: "Cairo", sans-serif;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        box-shadow: 0 8px 18px -8px rgba(13, 148, 136, 0.55);
+        transition: transform 0.15s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-primary-sm:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 22px -8px rgba(13, 148, 136, 0.65);
+      }
+
+      .btn-primary-sm:active {
+        transform: scale(0.97);
+      }
+
+      /* =========================================
+       شريط التنبيه التجريبي ورسالة خطأ الإرسال
+       ========================================= */
+      .setup-banner {
+        display: none;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        margin-bottom: 20px;
+        border-radius: 14px;
+        background: var(--amber-bg);
+        border: 1px solid var(--amber-border);
+        color: var(--amber-text);
+        font-size: 0.84rem;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+
+      .setup-banner.is-visible {
+        display: flex;
+      }
+
+      .setup-banner svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .form-alert {
+        display: none;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--error-soft);
+        border: 1px solid rgba(225, 29, 72, 0.3);
+        color: var(--error);
+        font-size: 0.85rem;
+        font-weight: 600;
+        line-height: 1.55;
+        margin-bottom: 4px;
+      }
+
+      .form-alert.is-visible {
+        display: flex;
+        animation: fadeSlideUp 0.25s ease both;
+      }
+
+      .form-alert svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .demo-note {
+        display: none;
+        width: 100%;
+        padding: 10px 14px;
+        margin-bottom: 18px;
+        border-radius: 12px;
+        background: var(--amber-bg);
+        border: 1px solid var(--amber-border);
+        color: var(--amber-text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .demo-note.is-visible {
+        display: block;
+      }
+
+      /* حقل الحماية المخفي (Honeypot) */
+      .hp-field {
+        position: absolute !important;
+        left: -9999px !important;
+        top: -9999px !important;
+        width: 1px !important;
+        height: 1px !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        overflow: hidden !important;
+      }
+
+      /* =========================================
+       إشعار منبثق (Toast)
+       ========================================= */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #0f172a;
+        color: #ffffff;
+        padding: 11px 20px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 50;
+        transition: opacity 0.25s ease,
+          transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        white-space: nowrap;
+      }
+
+      html.dark .toast {
+        background: #f8fafc;
+        color: #0f172a;
+      }
+
+      .toast.is-show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* =========================================
+       تجاوب الشاشات الصغيرة
+       ========================================= */
+      @media (max-width: 480px) {
+        .card {
+          padding: 30px 22px 26px;
+          border-radius: 20px;
+        }
+
+        .card-title {
+          font-size: 1.4rem;
+        }
+
+        .success-actions {
+          grid-template-columns: 1fr;
+        }
+
+        .theme-toggle {
+          top: 14px;
+          left: 14px;
+          width: 40px;
+          height: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- خلفية ضوئية ناعمة -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- زر تبديل الوضع الليلي والنهاري -->
+    <button
+      type="button"
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="تبديل المظهر الليلي والنهاري"
+      title="تبديل المظهر"
+    >
+      <!-- أيقونة القمر -->
+      <svg
+        class="icon-moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+      </svg>
+      <!-- أيقونة الشمس -->
+      <svg
+        class="icon-sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        />
+      </svg>
+    </button>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="page-wrapper">
+      <section class="card" aria-live="polite">
+        <!-- قسم الاستمارة -->
+        <div class="form-section" id="formSection">
+          <header class="card-header">
+            <div class="icon-badge" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+            </div>
+            <h1 class="card-title">استمارة التسجيل</h1>
+            <p class="card-subtitle">
+              يرجى تعبئة البيانات التالية لإتمام تسجيلك
+            </p>
+          </header>
+
+          <!-- شريط التنبيه يظهر فقط في وضع المعاينة قبل وضع رابط Google Apps Script -->
+          <div class="setup-banner" id="setupBanner" role="status">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+              />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <div>
+              <strong>وضع المعاينة التجريبي:</strong> يرجى لصق رابط
+              <strong>Google Apps Script Web App</strong> داخل المتغير
+              <code>SCRIPT_URL</code> في كود الملف قبل مشاركة الاستمارة مع
+              الآخرين.
+            </div>
+          </div>
+
+          <form class="form-view" id="registrationForm" novalidate>
+            <!-- صندوق عرض أخطاء الاتصال أو الخادم -->
+            <div class="form-alert" id="formAlert" role="alert">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span id="formAlertText"></span>
+            </div>
+
+            <!-- حقل مخفي للحماية من الروبوتات (Honeypot) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">لا تملأ هذا الحقل</label>
+              <input
+                type="text"
+                id="website"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- حقل الاسم الثلاثي -->
+            <div class="field-group" id="nameGroup">
+              <label class="field-label" for="fullName">
+                الاسم الثلاثي
+                <span class="required-dot" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="field-input"
+                  placeholder="مثال: محمد علي حسن"
+                  autocomplete="name"
+                  required
+                  aria-required="true"
+                  aria-describedby="nameError"
+                />
+                <!-- أيقونة المستخدم -->
+                <svg
+                  class="input-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <!-- أيقونة النجاح -->
+                <svg
+                  class="status-icon valid"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <!-- أيقونة الخطأ -->
+                <svg
+                  class="status-icon invalid"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <p class="error-msg" id="nameError" role="alert">
+                يرجى إدخال الاسم الثلاثي كاملاً (ثلاث كلمات على الأقل)
+              </p>
+            </div>
+
+            <!-- حقل رقم الهاتف -->
+            <div class="field-group" id="phoneGroup">
+              <label class="field-label" for="phoneNumber">
+                رقم الهاتف
+                <span class="required-dot" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="tel"
+                  id="phoneNumber"
+                  name="phoneNumber"
+                  class="field-input phone-input"
+                  placeholder="0770 123 4567"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                  aria-required="true"
+                  aria-describedby="phoneError"
+                />
+                <!-- أيقونة الهاتف -->
+                <svg
+                  class="input-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                <!-- أيقونة النجاح -->
+                <svg
+                  class="status-icon valid"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <!-- أيقونة الخطأ -->
+                <svg
+                  class="status-icon invalid"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <p class="error-msg" id="phoneError" role="alert">
+                يرجى إدخال رقم هاتف صحيح
+              </p>
+            </div>
+
+            <!-- زر الإرسال -->
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span class="btn-text">تأكيد التسجيل</span>
+              <span class="spinner" aria-hidden="true"></span>
+              <svg
+                class="btn-arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- قسم النجاح / الإيصال -->
+        <div class="success-view" id="successView" aria-live="polite">
+          <div class="checkmark-wrap" aria-hidden="true">
+            <svg class="checkmark-svg" viewBox="0 0 56 56">
+              <circle class="checkmark-circle" cx="28" cy="28" r="26" />
+              <path class="checkmark-check" d="M16 29l8 8 16-17" />
+            </svg>
+          </div>
+
+          <h2 class="success-title">تم التسجيل بنجاح!</h2>
+          <p class="success-subtitle">
+            تم حفظ بياناتك وإصدار رمز التسجيل الخاص بك
+          </p>
+
+          <div class="demo-note" id="demoNote">
+            وضع المعاينة التجريبي — لم تُرسل البيانات بعد إلى Google Sheets
+          </div>
+
+          <div class="receipt">
+            <div class="receipt-code-row">
+              <span class="receipt-key">رمز التسجيل</span>
+              <span class="receipt-badge" id="receiptCode">#REG-1001</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-key">الاسم الثلاثي</span>
+              <span class="receipt-val" id="receiptName">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-key">رقم الهاتف</span>
+              <span class="receipt-val ltr" id="receiptPhone">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-key">التاريخ والوقت</span>
+              <span class="receipt-val" id="receiptTime">—</span>
+            </div>
+          </div>
+
+          <div class="success-actions">
+            <button type="button" class="btn-primary-sm" id="newRegBtn">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+              تسجيل شخص آخر
+            </button>
+            <button type="button" class="btn-secondary" id="copyBtn">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path
+                  d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                />
+              </svg>
+              <span id="copyBtnText">نسخ الرمز</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- إشعار Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      <span id="toastText">تمت العملية بنجاح</span>
+    </div>
+
+    <script>
+      // =========================================================================
+      // ضع رابط تطبيق الويب من Google Apps Script هنا (ينتهي بـ /exec)
+      // مثال: 'https://script.google.com/macros/s/AKfycbx.../exec'
+      // =========================================================================
+      const SCRIPT_URL = "PUT_YOUR_WEB_APP_URL_HERE";
+
+      (() => {
+        const THEME_KEY = "arabic_reg_theme_v1";
+
+        // دالة التحقق من إعداد رابط Google Apps Script
+        function isConfigured() {
+          return (
+            typeof SCRIPT_URL === "string" &&
+            SCRIPT_URL.trim().startsWith("https://script.google.com/") &&
+            !SCRIPT_URL.includes(
+              "https://script.google.com/a/macros/student.uobabylon.edu.iq/s/AKfycbx7_ngRWmGB7CJM6XtYk28m5VqjTAZoZgJCMAG70rnOiO3k_XHCCLggQENI4dIz7LQ/exec"
+            )
+          );
+        }
+
+        // عناصر الصفحة
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const formSection = document.getElementById("formSection");
+        const successView = document.getElementById("successView");
+        const setupBanner = document.getElementById("setupBanner");
+        const formAlert = document.getElementById("formAlert");
+        const formAlertText = document.getElementById("formAlertText");
+        const demoNote = document.getElementById("demoNote");
+        const form = document.getElementById("registrationForm");
+
+        const websiteInput = document.getElementById("website");
+
+        const nameGroup = document.getElementById("nameGroup");
+        const nameInput = document.getElementById("fullName");
+        const nameError = document.getElementById("nameError");
+
+        const phoneGroup = document.getElementById("phoneGroup");
+        const phoneInput = document.getElementById("phoneNumber");
+        const phoneError = document.getElementById("phoneError");
+
+        const submitBtn = document.getElementById("submitBtn");
+        const btnText = submitBtn.querySelector(".btn-text");
+
+        const receiptCode = document.getElementById("receiptCode");
+        const receiptName = document.getElementById("receiptName");
+        const receiptPhone = document.getElementById("receiptPhone");
+        const receiptTime = document.getElementById("receiptTime");
+
+        const newRegBtn = document.getElementById("newRegBtn");
+        const copyBtn = document.getElementById("copyBtn");
+        const copyBtnText = document.getElementById("copyBtnText");
+
+        const toast = document.getElementById("toast");
+        const toastText = document.getElementById("toastText");
+
+        let lastSubmittedCode = "";
+        let toastTimer = null;
+        let copyResetTimer = null;
+        let touched = { name: false, phone: false };
+
+        // إظهار شريط المعاينة إذا لم يتم وضع رابط Google Apps Script بعد
+        if (!isConfigured()) {
+          setupBanner.classList.add("is-visible");
+        }
+
+        // =========================================
+        // إدارة المظهر الليلي والنهاري
+        // =========================================
+        function applyTheme(theme) {
+          if (theme === "dark") {
+            htmlEl.classList.add("dark");
+          } else {
+            htmlEl.classList.remove("dark");
+          }
+        }
+
+        try {
+          const savedTheme = localStorage.getItem(THEME_KEY);
+          if (savedTheme) applyTheme(savedTheme);
+        } catch (e) {
+          /* تجاهل في حال عدم توفر localStorage */
+        }
+
+        themeToggle.addEventListener("click", () => {
+          const nextTheme = htmlEl.classList.contains("dark")
+            ? "light"
+            : "dark";
+          applyTheme(nextTheme);
+          try {
+            localStorage.setItem(THEME_KEY, nextTheme);
+          } catch (e) {}
+        });
+
+        // =========================================
+        // دوال مساعدة للنصوص والأرقام والتنسيق
+        // =========================================
+        function toStandardDigits(str) {
+          // تحويل الأرقام العربية المشرقية (٠-٩) والفارسية (۰-۹) إلى أرقام قياسية
+          return String(str)
+            .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
+            .replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06f0);
+        }
+
+        function normalizePhone(raw) {
+          const standard = toStandardDigits(raw).trim();
+          const hasPlus = standard.startsWith("+");
+          const digits = standard.replace(/\D/g, "");
+          return hasPlus ? "+" + digits : digits;
+        }
+
+        function showToast(message) {
+          toastText.textContent = message;
+          toast.classList.add("is-show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.remove("is-show");
+          }, 2600);
+        }
+
+        function formatArabicDateTime(dateObj) {
+          try {
+            return dateObj.toLocaleString("ar-IQ", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+          } catch (e) {
+            return dateObj.toLocaleString();
+          }
+        }
+
+        // =========================================
+        // التحقق من صحة الحقول
+        // =========================================
+        function validateName(showError = true) {
+          const value = nameInput.value.trim().replace(/\s+/g, " ");
+          const words = value.split(" ").filter((w) => w.length >= 2);
+          const isValid = words.length >= 3;
+
+          if (!value && !showError) {
+            nameGroup.classList.remove("is-valid", "is-invalid");
+            return false;
+          }
+
+          if (isValid) {
+            nameGroup.classList.add("is-valid");
+            nameGroup.classList.remove("is-invalid");
+            return true;
+          } else if (showError) {
+            nameError.textContent =
+              "يرجى إدخال الاسم الثلاثي كاملاً (ثلاث كلمات على الأقل)";
+            nameGroup.classList.add("is-invalid");
+            nameGroup.classList.remove("is-valid");
+          }
+          return false;
+        }
+
+        function validatePhone(showError = true) {
+          const normalized = normalizePhone(phoneInput.value);
+          const digitsOnly = normalized.replace(/\D/g, "");
+          const isValid =
+            /^\+?\d+$/.test(normalized) &&
+            digitsOnly.length >= 7 &&
+            digitsOnly.length <= 15;
+
+          if (!phoneInput.value.trim() && !showError) {
+            phoneGroup.classList.remove("is-valid", "is-invalid");
+            return false;
+          }
+
+          if (isValid) {
+            phoneGroup.classList.add("is-valid");
+            phoneGroup.classList.remove("is-invalid");
+            return true;
+          } else if (showError) {
+            phoneError.textContent =
+              "يرجى إدخال رقم هاتف صحيح (من 7 إلى 15 رقماً)";
+            phoneGroup.classList.add("is-invalid");
+            phoneGroup.classList.remove("is-valid");
+          }
+          return false;
+        }
+
+        function showFormAlert(message) {
+          formAlertText.textContent = message;
+          formAlert.classList.add("is-visible");
+        }
+
+        function hideFormAlert() {
+          formAlert.classList.remove("is-visible");
+          formAlertText.textContent = "";
+        }
+
+        function triggerShake(el) {
+          el.classList.remove("shake");
+          void el.offsetWidth;
+          el.classList.add("shake");
+        }
+
+        // تحقق فوري أثناء الكتابة
+        nameInput.addEventListener("input", () => {
+          if (touched.name) {
+            validateName(true);
+          } else if (
+            nameInput.value
+              .trim()
+              .split(/\s+/)
+              .filter((w) => w.length >= 2).length >= 3
+          ) {
+            validateName(true);
+          }
+        });
+
+        nameInput.addEventListener("blur", () => {
+          if (nameInput.value.trim()) {
+            touched.name = true;
+            validateName(true);
+          }
+        });
+
+        phoneInput.addEventListener("input", () => {
+          // تحويل الأرقام العربية تلقائياً أثناء الكتابة
+          const converted = toStandardDigits(phoneInput.value);
+          if (converted !== phoneInput.value) {
+            phoneInput.value = converted;
+          }
+          if (touched.phone) {
+            validatePhone(true);
+          } else if (
+            normalizePhone(phoneInput.value).replace(/\D/g, "").length >= 10
+          ) {
+            validatePhone(true);
+          }
+        });
+
+        phoneInput.addEventListener("blur", () => {
+          if (phoneInput.value.trim()) {
+            touched.phone = true;
+            validatePhone(true);
+          }
+        });
+
+        // =========================================
+        // توليد رمز تسجيل فريد
+        // =========================================
+        function generateRegCode() {
+          const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+          let code = "";
+          for (let i = 0; i < 6; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+          }
+          return `REG-${code}`;
+        }
+
+        function showSuccessScreen({ code, name, phone, time, isDemo }) {
+          lastSubmittedCode = code;
+          receiptCode.textContent = code;
+          receiptName.textContent = name;
+          receiptPhone.textContent = phone;
+          receiptTime.textContent = time;
+
+          if (isDemo) {
+            demoNote.classList.add("is-visible");
+          } else {
+            demoNote.classList.remove("is-visible");
+          }
+
+          formSection.classList.add("is-hidden");
+          successView.classList.add("is-active");
+        }
+
+        function setLoadingState(loading) {
+          submitBtn.disabled = loading;
+          if (loading) {
+            submitBtn.classList.add("is-loading");
+            btnText.textContent = "جاري الإرسال وحفظ البيانات...";
+          } else {
+            submitBtn.classList.remove("is-loading");
+            btnText.textContent = "تأكيد التسجيل";
+          }
+        }
+
+        // =========================================
+        // إرسال النموذج إلى Google Sheets
+        // =========================================
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          hideFormAlert();
+
+          touched.name = true;
+          touched.phone = true;
+
+          const isNameValid = validateName(true);
+          const isPhoneValid = validatePhone(true);
+
+          if (!isNameValid) triggerShake(nameGroup);
+          if (!isPhoneValid) triggerShake(phoneGroup);
+
+          if (!isNameValid || !isPhoneValid) {
+            if (!isNameValid) nameInput.focus();
+            else phoneInput.focus();
+            return;
+          }
+
+          const cleanName = nameInput.value.trim().replace(/\s+/g, " ");
+          const cleanPhone = normalizePhone(phoneInput.value);
+          const regCode = generateRegCode();
+          const honeypot = websiteInput.value.trim();
+
+          setLoadingState(true);
+
+          // وضع المعاينة التجريبي إذا لم يتم إعداد رابط SCRIPT_URL
+          if (!isConfigured()) {
+            setTimeout(() => {
+              showSuccessScreen({
+                code: regCode,
+                name: cleanName,
+                phone: cleanPhone,
+                time: formatArabicDateTime(new Date()),
+                isDemo: true,
+              });
+              setLoadingState(false);
+            }, 700);
+            return;
+          }
+
+          // تجهيز البيانات بصيغة URLSearchParams لتجنب مشاكل CORS preflight
+          const params = new URLSearchParams();
+          params.append("fullName", cleanName);
+          params.append("phone", cleanPhone);
+          params.append("regCode", regCode);
+          params.append("website", honeypot);
+
+          try {
+            const response = await fetch(SCRIPT_URL.trim(), {
+              method: "POST",
+              body: params,
+              redirect: "follow",
+            });
+
+            const data = await response.json();
+
+            if (data && data.status === "success") {
+              showSuccessScreen({
+                code: data.regCode || regCode,
+                name: cleanName,
+                phone: cleanPhone,
+                time: data.timestamp || formatArabicDateTime(new Date()),
+                isDemo: false,
+              });
+            } else {
+              const msg =
+                data && data.message
+                  ? data.message
+                  : "تعذّر حفظ البيانات حالياً. يرجى المحاولة مرة أخرى.";
+              showFormAlert(msg);
+            }
+          } catch (err) {
+            showFormAlert(
+              'تعذّر الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت والمحاولة مجدداً، أو التأكد من نشر تطبيق Google Apps Script بصلاحية الوصول "أي شخص" (Anyone).'
+            );
+          } finally {
+            setLoadingState(false);
+          }
+        });
+
+        // تسجيل شخص آخر
+        newRegBtn.addEventListener("click", () => {
+          form.reset();
+          hideFormAlert();
+          touched = { name: false, phone: false };
+          nameGroup.classList.remove("is-valid", "is-invalid");
+          phoneGroup.classList.remove("is-valid", "is-invalid");
+          copyBtnText.textContent = "نسخ الرمز";
+
+          successView.classList.remove("is-active");
+          formSection.classList.remove("is-hidden");
+          nameInput.focus();
+        });
+
+        // نسخ رمز التسجيل (مع بديل متوافق مع iFrame)
+        copyBtn.addEventListener("click", () => {
+          if (!lastSubmittedCode) return;
+
+          const textarea = document.createElement("textarea");
+          textarea.value = lastSubmittedCode;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          try {
+            document.execCommand("copy");
+            copyBtnText.textContent = "تم النسخ ✓";
+            showToast("تم نسخ رمز التسجيل");
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+              copyBtnText.textContent = "نسخ الرمز";
+            }, 2200);
+          } catch (err) {
+            showToast("تعذّر نسخ الرمز");
+          } finally {
+            document.body.removeChild(textarea);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
