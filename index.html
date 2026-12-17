@@ -566,6 +566,45 @@
     }
 
     /* =========================================
+       شريط وضع التعديل
+       ========================================= */
+    .edit-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .edit-banner.is-visible { display: flex; }
+
+    .edit-cancel-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #e0f2fe;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .edit-cancel-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    /* =========================================
        زر الإرسال الذهبي مع تأثير اللمعة
        ========================================= */
     .submit-btn {
@@ -827,6 +866,10 @@
       gap: 10px;
     }
 
+    .btn-edit-full {
+      grid-column: 1 / -1;
+    }
+
     .btn-primary-sm {
       height: 48px;
       border-radius: 13px;
@@ -834,7 +877,7 @@
       background: linear-gradient(135deg, #fbbf24, #d97706);
       color: #0b0f17;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -1096,6 +1139,12 @@
           </div>
         </div>
 
+        <!-- شريط يظهر فقط عند تعديل تسجيل سابق -->
+        <div class="edit-banner" id="editBanner" role="status">
+          <span>أنت الآن تعدّل تسجيلك (<strong id="editBannerCode" dir="ltr"></strong>)</span>
+          <button type="button" class="edit-cancel-btn" id="cancelEditBtn">إلغاء</button>
+        </div>
+
         <form class="form-view" id="registrationForm" novalidate>
           <!-- صندوق عرض أخطاء الاتصال أو الخادم -->
           <div class="form-alert" id="formAlert" role="alert">
@@ -1326,7 +1375,7 @@
           </svg>
         </div>
 
-        <h2 class="success-title">تم التسجيل بنجاح!</h2>
+        <h2 class="success-title" id="successTitle">تم التسجيل بنجاح!</h2>
         <p class="success-subtitle">شكراً لتسجيلك إن شاء الله تستمتع بيومك</p>
 
         <p class="success-note" role="note">
@@ -1361,14 +1410,12 @@
         </div>
 
         <div class="success-actions">
-          <button type="button" class="btn-primary-sm" id="newRegBtn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <line x1="19" y1="8" x2="19" y2="14" />
-              <line x1="22" y1="11" x2="16" y2="11" />
+          <button type="button" class="btn-primary-sm btn-edit-full" id="editRegBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
             </svg>
-            تسجيل شخص آخر
+            تعديل تسجيلي
           </button>
           <button type="button" class="btn-secondary" id="copyBtn">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1376,6 +1423,15 @@
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
             نسخ الرمز
+          </button>
+          <button type="button" class="btn-secondary" id="newRegBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="19" y1="8" x2="19" y2="14" />
+              <line x1="22" y1="11" x2="16" y2="11" />
+            </svg>
+            تسجيل شخص آخر
           </button>
         </div>
       </div>
@@ -1390,21 +1446,20 @@
     </footer>
   </main>
 
-  <!-- إشعار نسخ الرمز -->
+  <!-- إشعار منبثق -->
   <div class="toast" id="toast" role="status" aria-live="polite">
     تم نسخ رمز التسجيل ✓
   </div>
 
   <script>
     // =========================================================
-    // ضع رابط تطبيق الويب (Web App URL) من Google Apps Script هنا
-    // انسخه من: Deploy > Manage deployments > Copy (ينتهي بـ /exec)
+    // رابط تطبيق الويب (Web App URL) من Google Apps Script
     // =========================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9zyC-2XTBhWtHq7QlxjWWFC88DH6pruD5cy-0D1AbttEfr_063q0vQYBsci3oQSF4/exec";
 
     (() => {
-      // حماية دالة التحقق من خطأ "استبدال الكل"
       const PLACEHOLDER_TOKEN = "PUT_YOUR_" + "WEB_APP_URL_HERE";
+      const SAVED_REG_KEY = "student_reg_saved_v1";
 
       function isConfigured() {
         if (typeof SCRIPT_URL !== "string") return false;
@@ -1419,13 +1474,18 @@
       // عناصر الصفحة
       const formSection = document.getElementById("formSection");
       const successView = document.getElementById("successView");
+      const successTitleEl = document.getElementById("successTitle");
       const setupBanner = document.getElementById("setupBanner");
+      const editBanner = document.getElementById("editBanner");
+      const editBannerCode = document.getElementById("editBannerCode");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
       const demoNote = document.getElementById("demoNote");
       const formAlert = document.getElementById("formAlert");
       const formAlertText = document.getElementById("formAlertText");
       const registrationForm = document.getElementById("registrationForm");
       const submitBtn = document.getElementById("submitBtn");
       const btnText = submitBtn.querySelector(".btn-text");
+      const editRegBtn = document.getElementById("editRegBtn");
       const newRegBtn = document.getElementById("newRegBtn");
       const copyBtn = document.getElementById("copyBtn");
       const toast = document.getElementById("toast");
@@ -1448,11 +1508,40 @@
       const checkmarkWrap = document.getElementById("checkmarkWrap");
 
       let currentRegCode = "";
+      let editingRegCode = null;
       let toastTimer = null;
 
       // إظهار شريط المعاينة التجريبي إذا لم يتم إدخال رابط السكربت الصحيح
       if (!isConfigured()) {
         setupBanner.classList.add("is-visible");
+      }
+
+      // دوال حفظ واسترجاع التسجيل في ذاكرة المتصفح
+      function saveRegistration(record) {
+        try {
+          localStorage.setItem(SAVED_REG_KEY, JSON.stringify(record));
+        } catch {}
+      }
+
+      function loadSavedRegistration() {
+        try {
+          const raw = localStorage.getItem(SAVED_REG_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function clearSavedRegistration() {
+        try {
+          localStorage.removeItem(SAVED_REG_KEY);
+        } catch {}
+      }
+
+      function exitEditMode() {
+        editingRegCode = null;
+        editBanner.classList.remove("is-visible");
+        btnText.textContent = "تأكيد التسجيل";
       }
 
       // تحويل الأرقام العربية والفارسية إلى إنجليزية
@@ -1515,6 +1604,31 @@
         toastTimer = setTimeout(() => {
           toast.classList.remove("is-show");
         }, 2600);
+      }
+
+      function renderReceiptTime(timeText) {
+        const raw = String(timeText || "");
+        receiptTimeEl.textContent = "";
+        if (raw.includes("(معدّل)")) {
+          const datePart = raw.replace("(معدّل)", "").trim();
+          const dateSpan = document.createElement("span");
+          dateSpan.dir = "ltr";
+          dateSpan.style.display = "inline-block";
+          dateSpan.textContent = datePart;
+          const badgeSpan = document.createElement("span");
+          badgeSpan.textContent = " (معدّل)";
+          badgeSpan.style.color = "#7dd3fc";
+          badgeSpan.style.fontSize = "0.82rem";
+          receiptTimeEl.appendChild(dateSpan);
+          receiptTimeEl.appendChild(badgeSpan);
+        } else if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+          const dateSpan = document.createElement("span");
+          dateSpan.dir = "ltr";
+          dateSpan.textContent = raw;
+          receiptTimeEl.appendChild(dateSpan);
+        } else {
+          receiptTimeEl.textContent = raw;
+        }
       }
 
       // دوال التحقق
@@ -1589,7 +1703,11 @@
       function setLoading(loading) {
         submitBtn.disabled = loading;
         submitBtn.classList.toggle("is-loading", loading);
-        btnText.textContent = loading ? "جاري التسجيل..." : "تأكيد التسجيل";
+        if (loading) {
+          btnText.textContent = editingRegCode ? "جاري حفظ التعديل..." : "جاري التسجيل...";
+        } else {
+          btnText.textContent = editingRegCode ? "حفظ التعديل" : "تأكيد التسجيل";
+        }
       }
 
       function replayCheckmarkAnimation() {
@@ -1599,14 +1717,15 @@
         checkmarkWrap.innerHTML = svg;
       }
 
-      function showSuccess({ regCode, fullName, phone, restaurant, timeText, isDemo }) {
+      function showSuccess({ regCode, fullName, phone, restaurant, timeText, isDemo, titleText }) {
         currentRegCode = regCode;
+        successTitleEl.textContent = titleText || "تم التسجيل بنجاح!";
         receiptCodeEl.textContent = regCode;
         receiptNameEl.textContent = fullName;
         receiptPhoneEl.textContent = phone;
         receiptRestaurantEl.textContent = restaurant;
-        receiptTimeEl.textContent = timeText;
-        demoNote.classList.toggle("is-visible", isDemo);
+        renderReceiptTime(timeText);
+        demoNote.classList.toggle("is-visible", Boolean(isDemo));
 
         formSection.classList.add("is-hidden");
         successView.classList.add("is-active");
@@ -1614,7 +1733,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      // إرسال الاستمارة
+      // إرسال الاستمارة (تسجيل جديد أو تعديل)
       registrationForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         hideAlert();
@@ -1640,19 +1759,28 @@
         const fullName = normalizeName(fullNameInput.value);
         const phone = normalizeDigits(phoneInput.value).trim();
         const restaurant = getSelectedRestaurant();
-        const regCode = generateRegCode();
+        const isEditing = Boolean(editingRegCode);
+        const regCode = isEditing ? editingRegCode : generateRegCode();
+        const action = isEditing ? "update" : "create";
         const honeypot = websiteInput.value.trim();
 
         // وضع المعاينة التجريبي عند عدم ضبط الرابط
         if (!isConfigured()) {
-          showSuccess({
+          const demoRecord = {
             regCode,
             fullName,
             phone,
             restaurant,
-            timeText: formatBaghdadNow(),
+            timeText: formatBaghdadNow() + (isEditing ? " (معدّل)" : ""),
             isDemo: true,
+          };
+          saveRegistration(demoRecord);
+          exitEditMode();
+          showSuccess({
+            ...demoRecord,
+            titleText: isEditing ? "تم حفظ التعديل بنجاح!" : "تم التسجيل بنجاح!",
           });
+          if (isEditing) showToast("تم تحديث بياناتك ✓");
           return;
         }
 
@@ -1663,6 +1791,7 @@
 
         try {
           const payload = new URLSearchParams({
+            action,
             fullName,
             phone,
             restaurant,
@@ -1691,15 +1820,26 @@
           }
 
           if (data && data.status === "success") {
-            showSuccess({
+            const savedRecord = {
               regCode: data.regCode || regCode,
               fullName,
               phone,
               restaurant: data.restaurant || restaurant,
-              timeText: formatBaghdadNow(),
+              timeText: data.timestamp || formatBaghdadNow(),
               isDemo: false,
+            };
+            saveRegistration(savedRecord);
+            exitEditMode();
+            showSuccess({
+              ...savedRecord,
+              titleText: isEditing ? "تم حفظ التعديل بنجاح!" : "تم التسجيل بنجاح!",
             });
+            if (isEditing) showToast("تم حفظ التعديل بنجاح ✓");
           } else {
+            if (data && data.code === "NOT_FOUND") {
+              clearSavedRegistration();
+              exitEditMode();
+            }
             showAlert(
               (data && data.message) || "حدث خطأ أثناء حفظ البيانات. يرجى المحاولة مرة أخرى."
             );
@@ -1718,12 +1858,49 @@
         }
       });
 
+      // زر تعديل التسجيل
+      editRegBtn.addEventListener("click", () => {
+        const saved = loadSavedRegistration();
+        if (!saved || !saved.regCode) return;
+
+        editingRegCode = saved.regCode;
+        editBannerCode.textContent = saved.regCode;
+        editBanner.classList.add("is-visible");
+        btnText.textContent = "حفظ التعديل";
+
+        fullNameInput.value = saved.fullName || "";
+        phoneInput.value = saved.phone || "";
+        restaurantRadios.forEach((r) => {
+          r.checked = r.value === saved.restaurant;
+        });
+
+        hideAlert();
+        validateName(true);
+        validatePhone(true);
+        validateRestaurant(false);
+
+        successView.classList.remove("is-active");
+        formSection.classList.remove("is-hidden");
+        fullNameInput.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // زر إلغاء التعديل والرجوع للإيصال
+      cancelEditBtn.addEventListener("click", () => {
+        const saved = loadSavedRegistration();
+        exitEditMode();
+        if (saved && saved.regCode) {
+          showSuccess(saved);
+        }
+      });
+
       // زر تسجيل شخص آخر
       newRegBtn.addEventListener("click", () => {
         registrationForm.reset();
         nameGroup.classList.remove("is-valid", "is-invalid");
         phoneGroup.classList.remove("is-valid", "is-invalid");
         restaurantGroup.classList.remove("is-invalid");
+        exitEditMode();
         hideAlert();
 
         successView.classList.remove("is-active");
@@ -1753,6 +1930,19 @@
           showToast("تعذر النسخ، انسخ الرمز يدوياً");
         }
       });
+
+      // استرجاع تسجيل الطالب تلقائياً عند إعادة فتح الرابط من نفس الجهاز
+      const initialSaved = loadSavedRegistration();
+      if (
+        initialSaved &&
+        initialSaved.regCode &&
+        initialSaved.fullName &&
+        initialSaved.phone &&
+        initialSaved.restaurant &&
+        (!initialSaved.isDemo || !isConfigured())
+      ) {
+        showSuccess(initialSaved);
+      }
     })();
   </script>
 </body>
