@@ -550,7 +550,7 @@
     }
 
     .field-group.is-invalid .error-msg {
-      max-height: 44px;
+      max-height: 54px;
       opacity: 1;
       margin-top: 2px;
     }
@@ -701,7 +701,7 @@
     }
 
     /* =========================================
-       شاشة النجاح (الإيصال الرقمي الفاخر)
+       شاشة النجاح / المسجّل مسبقاً (الإيصال الرقمي الفاخر)
        ========================================= */
     .success-view {
       display: none;
@@ -724,6 +724,10 @@
       height: 80px;
       margin-bottom: 16px;
       filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.32));
+    }
+
+    .checkmark-wrap.is-duplicate {
+      filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.36));
     }
 
     .checkmark-svg {
@@ -752,6 +756,15 @@
       animation: strokeDraw 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.4s forwards;
     }
 
+    .checkmark-wrap.is-duplicate .checkmark-circle {
+      stroke: var(--accent-mid);
+      fill: var(--accent-soft);
+    }
+
+    .checkmark-wrap.is-duplicate .checkmark-check {
+      stroke: var(--accent-mid);
+    }
+
     @keyframes strokeDraw {
       to { stroke-dashoffset: 0; }
     }
@@ -775,7 +788,7 @@
     .success-note {
       width: 100%;
       padding: 11px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-radius: 13px;
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.48);
@@ -786,6 +799,24 @@
       text-align: center;
       box-shadow: 0 8px 20px -12px rgba(239, 68, 68, 0.45);
     }
+
+    /* تنبيه استرجاع تسجيل سابق */
+    .duplicate-note {
+      display: none;
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .duplicate-note.is-visible { display: block; }
 
     .receipt {
       width: 100%;
@@ -1028,7 +1059,7 @@
       opacity: 0.85;
     }
 
-    /* إشعار Toast */
+    /* إشعار منبثق */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1230,7 +1261,7 @@
               </svg>
             </div>
             <p class="error-msg" id="phoneError" role="alert">
-              يرجى إدخال رقم هاتف صحيح
+              يرجى إدخال رقم موبايل عراقي حقيقي (11 رقماً يبدأ بـ 07 بدون تكرار أو تسلسل وهمي)
             </p>
           </div>
 
@@ -1366,7 +1397,7 @@
         </form>
       </div>
 
-      <!-- قسم النجاح / الإيصال -->
+      <!-- قسم النجاح / المسجّل مسبقاً / الإيصال -->
       <div class="success-view" id="successView" aria-live="polite">
         <div class="checkmark-wrap" id="checkmarkWrap" aria-hidden="true">
           <svg class="checkmark-svg" viewBox="0 0 56 56">
@@ -1376,11 +1407,15 @@
         </div>
 
         <h2 class="success-title" id="successTitle">تم التسجيل بنجاح!</h2>
-        <p class="success-subtitle">شكراً لتسجيلك إن شاء الله تستمتع بيومك</p>
+        <p class="success-subtitle" id="successSubtitle">شكراً لتسجيلك إن شاء الله تستمتع بيومك</p>
 
         <p class="success-note" role="note">
           ملاحظة: لازم تروح مو تغلس ترى تندججج 🔪🔪
         </p>
+
+        <div class="duplicate-note" id="duplicateNote" role="status">
+          لم يُضَف تسجيل جديد لأنك مسجّل مسبقاً. البيانات الظاهرة هي تسجيلك المحفوظ حالياً، وإذا أردت تغيير المطعم أو الرقم اضغط «تعديل تسجيلي».
+        </div>
 
         <div class="demo-note" id="demoNote">
           وضع المعاينة التجريبي — لم تُرسل البيانات بعد إلى Google Sheets
@@ -1475,6 +1510,8 @@
       const formSection = document.getElementById("formSection");
       const successView = document.getElementById("successView");
       const successTitleEl = document.getElementById("successTitle");
+      const successSubtitleEl = document.getElementById("successSubtitle");
+      const duplicateNote = document.getElementById("duplicateNote");
       const setupBanner = document.getElementById("setupBanner");
       const editBanner = document.getElementById("editBanner");
       const editBannerCode = document.getElementById("editBannerCode");
@@ -1551,6 +1588,17 @@
           .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
       }
 
+      function normalizePhone(str) {
+        const digits = normalizeDigits(str).replace(/\D/g, "");
+        if (/^009640?7[3-9]\d{8}$/.test(digits) || /^9640?7[3-9]\d{8}$/.test(digits)) {
+          return "0" + digits.slice(-10);
+        }
+        if (/^7[3-9]\d{8}$/.test(digits)) {
+          return "0" + digits;
+        }
+        return digits;
+      }
+
       function normalizeName(str) {
         return String(str || "").trim().replace(/\s+/g, " ");
       }
@@ -1603,7 +1651,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toast.classList.remove("is-show");
-        }, 2600);
+        }, 2800);
       }
 
       function renderReceiptTime(timeText) {
@@ -1650,9 +1698,17 @@
       }
 
       function validatePhone(showError = true) {
-        const normalized = normalizeDigits(phoneInput.value).trim();
-        const digitsOnly = normalized.replace(/\D/g, "");
-        const valid = digitsOnly.length >= 7 && digitsOnly.length <= 15;
+        const digits = normalizePhone(phoneInput.value);
+        const sequentialDummies = [
+          "0123456", "1234567", "2345678", "3456789",
+          "9876543", "8765432", "7654321", "6543210",
+        ];
+        const valid =
+          /^07[3-9]\d{8}$/.test(digits) &&
+          !/^(\d)\1+$/.test(digits) &&
+          !/(\d)\1{6,}/.test(digits) &&
+          new Set(digits.split("")).size >= 3 &&
+          !sequentialDummies.some((p) => digits.includes(p));
 
         if (valid) {
           phoneGroup.classList.add("is-valid");
@@ -1717,15 +1773,29 @@
         checkmarkWrap.innerHTML = svg;
       }
 
-      function showSuccess({ regCode, fullName, phone, restaurant, timeText, isDemo, titleText }) {
+      function showSuccess({
+        regCode,
+        fullName,
+        phone,
+        restaurant,
+        timeText,
+        isDemo,
+        titleText,
+        subtitleText,
+        isDuplicate,
+      }) {
         currentRegCode = regCode;
         successTitleEl.textContent = titleText || "تم التسجيل بنجاح!";
+        successSubtitleEl.textContent =
+          subtitleText || "شكراً لتسجيلك إن شاء الله تستمتع بيومك";
         receiptCodeEl.textContent = regCode;
         receiptNameEl.textContent = fullName;
         receiptPhoneEl.textContent = phone;
         receiptRestaurantEl.textContent = restaurant;
         renderReceiptTime(timeText);
+        duplicateNote.classList.toggle("is-visible", Boolean(isDuplicate));
         demoNote.classList.toggle("is-visible", Boolean(isDemo));
+        checkmarkWrap.classList.toggle("is-duplicate", Boolean(isDuplicate));
 
         formSection.classList.add("is-hidden");
         successView.classList.add("is-active");
@@ -1733,7 +1803,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      // إرسال الاستمارة (تسجيل جديد أو تعديل)
+      // إرسال الاستمارة (تسجيل جديد أو تعديل أو فحص التكرار)
       registrationForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         hideAlert();
@@ -1757,7 +1827,7 @@
         }
 
         const fullName = normalizeName(fullNameInput.value);
-        const phone = normalizeDigits(phoneInput.value).trim();
+        const phone = normalizePhone(phoneInput.value);
         const restaurant = getSelectedRestaurant();
         const isEditing = Boolean(editingRegCode);
         const regCode = isEditing ? editingRegCode : generateRegCode();
@@ -1779,6 +1849,7 @@
           showSuccess({
             ...demoRecord,
             titleText: isEditing ? "تم حفظ التعديل بنجاح!" : "تم التسجيل بنجاح!",
+            isDuplicate: false,
           });
           if (isEditing) showToast("تم تحديث بياناتك ✓");
           return;
@@ -1823,7 +1894,7 @@
             const savedRecord = {
               regCode: data.regCode || regCode,
               fullName,
-              phone,
+              phone: data.phone || phone,
               restaurant: data.restaurant || restaurant,
               timeText: data.timestamp || formatBaghdadNow(),
               isDemo: false,
@@ -1833,8 +1904,27 @@
             showSuccess({
               ...savedRecord,
               titleText: isEditing ? "تم حفظ التعديل بنجاح!" : "تم التسجيل بنجاح!",
+              isDuplicate: false,
             });
             if (isEditing) showToast("تم حفظ التعديل بنجاح ✓");
+          } else if (data && data.status === "duplicate") {
+            const existingRecord = {
+              regCode: data.regCode || "",
+              fullName: data.fullName || fullName,
+              phone: data.phone || phone,
+              restaurant: data.restaurant || restaurant,
+              timeText: data.timestamp || "",
+              isDemo: false,
+            };
+            saveRegistration(existingRecord);
+            exitEditMode();
+            showSuccess({
+              ...existingRecord,
+              titleText: "أنت مسجّل مسبقاً!",
+              subtitleText: "تم العثور على تسجيلك السابق واسترجاع رمزك تلقائياً",
+              isDuplicate: true,
+            });
+            showToast("أنت مسجّل مسبقاً — تم استرجاع بياناتك");
           } else {
             if (data && data.code === "NOT_FOUND") {
               clearSavedRegistration();
