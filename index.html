@@ -166,6 +166,11 @@
       flex-direction: column;
       align-items: center;
       gap: 18px;
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-wrapper.is-admin-wide {
+      max-width: 1120px;
     }
 
     .card {
@@ -1192,7 +1197,7 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
       opacity: 0;
       pointer-events: none;
-      z-index: 50;
+      z-index: 200;
       transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
@@ -1203,8 +1208,717 @@
     }
 
     /* =========================================
+       لوحة إدارة البيانات والتحكم الكامل (Admin Dashboard)
+       ========================================= */
+    .admin-entry-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .admin-entry-btn:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.08);
+      color: #fcd34d;
+    }
+
+    .admin-entry-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .admin-section {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .admin-section.is-active {
+      display: flex;
+    }
+
+    .admin-login-box {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .admin-login-box.is-hidden,
+    .admin-dashboard-box.is-hidden {
+      display: none;
+    }
+
+    .icon-badge.is-admin {
+      background: linear-gradient(145deg, #fbbf24, #ea580c);
+      color: #0b0f17;
+      box-shadow:
+        0 14px 30px -10px rgba(245, 158, 11, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .pwd-toggle-btn {
+      position: absolute;
+      left: 12px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pwd-toggle-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .pwd-toggle-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .admin-dashboard-box {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .admin-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .admin-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .admin-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+    }
+
+    .admin-status-pill.is-demo {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .admin-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .admin-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-btn {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .admin-btn:hover:not(:disabled) {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.08);
+      color: #fde68a;
+    }
+
+    .admin-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .admin-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .admin-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .admin-btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0b0f17;
+      font-weight: 800;
+      box-shadow: 0 8px 20px -10px rgba(245, 158, 11, 0.55);
+    }
+
+    .admin-btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fcd34d, #f59e0b);
+      color: #0b0f17;
+    }
+
+    .admin-btn-danger {
+      border-color: rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+    }
+
+    .admin-btn-danger:hover:not(:disabled) {
+      border-color: rgba(244, 63, 94, 0.65);
+      background: rgba(244, 63, 94, 0.22);
+      color: #ffe4e6;
+    }
+
+    .admin-btn-solid-danger {
+      border: none;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 10px 24px -10px rgba(244, 63, 94, 0.55);
+    }
+
+    .admin-btn-solid-danger:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fb7185, #f43f5e);
+      color: #ffffff;
+    }
+
+    /* إحصائيات المطاعم */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-card.is-selected {
+      border-color: var(--accent-start);
+      background: var(--accent-soft);
+      box-shadow: 0 8px 22px -12px rgba(245, 158, 11, 0.45);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-card.is-selected .stat-label {
+      color: #fde68a;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    /* شريط البحث والفلترة */
+    .admin-toolbar {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .admin-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .admin-control {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 34px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .admin-control:focus {
+      background-color: var(--input-bg-focus);
+      border-color: var(--accent-start);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    select.admin-control {
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    select.admin-control option {
+      background-color: #0c101a;
+      color: #f8fafc;
+    }
+
+    .admin-search-icon {
+      position: absolute;
+      right: 12px;
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .admin-clear-btn {
+      position: absolute;
+      left: 8px;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+    }
+
+    .admin-clear-btn.is-visible {
+      display: grid;
+    }
+
+    .admin-bulk-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #fecdd3;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .admin-bulk-bar.is-visible {
+      display: flex;
+    }
+
+    .admin-bulk-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* جدول البيانات */
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .admin-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.88rem;
+    }
+
+    .admin-table thead th {
+      padding: 13px 12px;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-secondary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      white-space: nowrap;
+    }
+
+    .admin-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background-color 0.15s ease;
+    }
+
+    .admin-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .admin-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .admin-table tbody tr.is-row-selected {
+      background: rgba(245, 158, 11, 0.07);
+    }
+
+    .admin-table td {
+      padding: 12px 12px;
+      vertical-align: middle;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .admin-checkbox {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-start);
+      cursor: pointer;
+    }
+
+    .admin-row-num {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .admin-copy-chip {
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      direction: ltr;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .admin-copy-chip:hover {
+      background: rgba(245, 158, 11, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .admin-phone-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      direction: ltr;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .admin-phone-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fcd34d;
+    }
+
+    .admin-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .row-action-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .row-action-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .row-action-btn.is-edit:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+    }
+
+    .row-action-btn.is-delete:hover {
+      border-color: rgba(244, 63, 94, 0.55);
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+    }
+
+    .admin-state-box {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-state-box.is-visible {
+      display: flex;
+    }
+
+    .admin-spinner-lg {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(251, 191, 36, 0.2);
+      border-top-color: #fbbf24;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .admin-meta-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* النوافذ المنبثقة (Modals) */
+    .admin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 5, 10, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .admin-modal-backdrop.is-open {
+      display: flex;
+      animation: fadeSlideUp 0.2s ease both;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 470px;
+      background: rgba(12, 16, 26, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      padding: 26px 24px 22px;
+      position: relative;
+      overflow: hidden;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .admin-modal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ea580c, #fbbf24, #f59e0b);
+    }
+
+    .admin-modal.is-danger::before {
+      background: linear-gradient(90deg, #e11d48, #fb7185, #f43f5e);
+    }
+
+    .admin-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .admin-modal-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .admin-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .admin-modal-close:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .admin-modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .admin-modal-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .admin-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .admin-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .admin-modal-actions .submit-btn {
+      margin-top: 0;
+      height: 48px;
+      font-size: 0.96rem;
+    }
+
+    .admin-modal-actions .admin-btn {
+      height: 48px;
+      font-size: 0.92rem;
+    }
+
+    .admin-confirm-summary {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(244, 63, 94, 0.09);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      color: #ffe4e6;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    /* =========================================
        تجاوب الشاشات الصغيرة
        ========================================= */
+    @media (max-width: 900px) {
+      .admin-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .admin-toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .admin-search-wrap {
+        grid-column: 1 / -1;
+      }
+    }
+
     @media (max-width: 480px) {
       .card {
         padding: 30px 20px 26px;
@@ -1230,6 +1944,22 @@
       }
 
       .success-actions { grid-template-columns: 1fr; }
+
+      .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .admin-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-actions-bar {
+        width: 100%;
+      }
+
+      .admin-actions-bar .admin-btn {
+        flex: 1 1 auto;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1716,6 +2446,243 @@
           </button>
         </div>
       </div>
+
+      <!-- قسم لوحة إدارة البيانات المخزونة في Google Sheets -->
+      <div class="admin-section" id="adminSection">
+        <!-- شاشة تسجيل دخول الإدارة -->
+        <div class="admin-login-box" id="adminLoginBox">
+          <header class="card-header">
+            <div class="portal-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>إدارة Google Sheets</span>
+            </div>
+
+            <div class="icon-badge is-admin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h2 class="card-title">لوحة إدارة البيانات</h2>
+            <p class="card-subtitle">أدخل رمز الإدارة لعرض المسجلين من Google Sheets والتحكم الكامل بالبيانات</p>
+          </header>
+
+          <form class="form-view" id="adminLoginForm" novalidate>
+            <div class="form-alert" id="adminLoginAlert" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span id="adminLoginAlertText"></span>
+            </div>
+
+            <div class="field-group" id="adminKeyGroup">
+              <label class="field-label" for="adminKeyInput">
+                رمز الإدارة (Admin Key)
+                <span class="required-dot" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="password"
+                  id="adminKeyInput"
+                  class="field-input"
+                  placeholder="أدخل رمز الإدارة السري"
+                  autocomplete="current-password"
+                  required
+                />
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <button type="button" class="pwd-toggle-btn" id="toggleAdminKeyBtn" aria-label="إظهار أو إخفاء الرمز">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <p class="error-msg" id="adminKeyError" role="alert">
+                يرجى إدخال رمز الإدارة
+              </p>
+            </div>
+
+            <button type="submit" class="submit-btn" id="adminLoginSubmitBtn">
+              <span class="btn-text">دخول وعرض البيانات</span>
+              <span class="spinner" aria-hidden="true"></span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+
+            <button type="button" class="lookup-back-btn" id="backFromAdminLoginBtn">
+              العودة إلى استمارة التسجيل
+            </button>
+          </form>
+        </div>
+
+        <!-- لوحة التحكم الكاملة بالبيانات -->
+        <div class="admin-dashboard-box is-hidden" id="adminDashboardBox">
+          <div class="admin-topbar">
+            <div class="admin-title-wrap">
+              <div class="admin-title-row">
+                <h2 class="admin-title">سجل المسجلين — Google Sheets</h2>
+                <span class="admin-status-pill" id="adminConnectionBadge">متصل بالجدول</span>
+              </div>
+              <p class="admin-subtitle" id="adminLastSyncText">عرض وتعديل وإضافة وحذف وتصدير جميع البيانات</p>
+            </div>
+
+            <div class="admin-actions-bar">
+              <button type="button" class="admin-btn admin-btn-primary" id="adminAddBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                إضافة تسجيل
+              </button>
+              <button type="button" class="admin-btn" id="adminRefreshBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10" />
+                  <polyline points="1 20 1 14 7 14" />
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                </svg>
+                تحديث
+              </button>
+              <button type="button" class="admin-btn" id="adminExportCsvBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                تصدير Excel
+              </button>
+              <button type="button" class="admin-btn" id="adminCopyPhonesBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                نسخ الأرقام
+              </button>
+              <button type="button" class="admin-btn" id="adminBackToFormBtn">
+                الاستمارة
+              </button>
+              <button type="button" class="admin-btn admin-btn-danger" id="adminLogoutBtn">
+                خروج
+              </button>
+            </div>
+          </div>
+
+          <div class="form-alert" id="adminDashAlert" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="adminDashAlertText"></span>
+          </div>
+
+          <!-- بطاقات الإحصائيات والفلترة السريعة -->
+          <div class="admin-stats" id="adminStatsGrid">
+            <button type="button" class="stat-card is-selected" data-restaurant="ALL">
+              <span class="stat-label">إجمالي المسجلين</span>
+              <span class="stat-value" id="statTotal">0</span>
+            </button>
+            <button type="button" class="stat-card" data-restaurant="OG بركر">
+              <span class="stat-label">OG بركر</span>
+              <span class="stat-value" id="statOg">0</span>
+            </button>
+            <button type="button" class="stat-card" data-restaurant="أيوب">
+              <span class="stat-label">أيوب</span>
+              <span class="stat-value" id="statAyoub">0</span>
+            </button>
+            <button type="button" class="stat-card" data-restaurant="البستان">
+              <span class="stat-label">البستان</span>
+              <span class="stat-value" id="statBustan">0</span>
+            </button>
+            <button type="button" class="stat-card" data-restaurant="دار اليمن">
+              <span class="stat-label">دار اليمن</span>
+              <span class="stat-value" id="statYemen">0</span>
+            </button>
+          </div>
+
+          <!-- شريط البحث والفلترة والترتيب -->
+          <div class="admin-toolbar">
+            <div class="admin-search-wrap">
+              <input
+                type="search"
+                id="adminSearchInput"
+                class="admin-control"
+                placeholder="ابحث بالاسم، رقم الهاتف، أو رمز التسجيل..."
+                autocomplete="off"
+              />
+              <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <button type="button" class="admin-clear-btn" id="adminSearchClearBtn" aria-label="مسح البحث">×</button>
+            </div>
+
+            <select id="adminFilterRestaurant" class="admin-control" aria-label="تصفية حسب المطعم">
+              <option value="ALL">كل المطاعم</option>
+              <option value="OG بركر">OG بركر</option>
+              <option value="أيوب">أيوب</option>
+              <option value="البستان">البستان</option>
+              <option value="دار اليمن">دار اليمن</option>
+            </select>
+
+            <select id="adminSortSelect" class="admin-control" aria-label="ترتيب البيانات">
+              <option value="newest">الأحدث أولاً</option>
+              <option value="oldest">الأقدم أولاً</option>
+              <option value="name">الاسم (أ - ي)</option>
+              <option value="restaurant">المطعم</option>
+            </select>
+          </div>
+
+          <!-- شريط الإجراءات الجماعية عند تحديد صفوف -->
+          <div class="admin-bulk-bar" id="adminBulkBar">
+            <span id="adminSelectedCount">تم تحديد 0 سجل</span>
+            <div class="admin-bulk-actions">
+              <button type="button" class="admin-btn" id="adminClearSelectBtn">إلغاء التحديد</button>
+              <button type="button" class="admin-btn admin-btn-solid-danger" id="adminBulkDeleteBtn">حذف المحدد</button>
+            </div>
+          </div>
+
+          <!-- حاوية الجدول -->
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 40px;">
+                    <input type="checkbox" class="admin-checkbox" id="adminSelectAll" aria-label="تحديد الكل" />
+                  </th>
+                  <th style="width: 68px;">#</th>
+                  <th>رمز التسجيل</th>
+                  <th>الاسم الثلاثي</th>
+                  <th>رقم الهاتف</th>
+                  <th>المطعم</th>
+                  <th>التاريخ والوقت</th>
+                  <th style="width: 150px;">التحكم</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" aria-live="off"></tbody>
+            </table>
+
+            <div class="admin-state-box" id="adminLoadingState">
+              <span class="admin-spinner-lg" aria-hidden="true"></span>
+              <span>جاري جلب البيانات من Google Sheets...</span>
+            </div>
+
+            <div class="admin-state-box" id="adminEmptyState">
+              <span>لا توجد بيانات مطابقة للعرض حالياً</span>
+            </div>
+          </div>
+
+          <div class="admin-meta-footer">
+            <span id="adminVisibleCount">المعروض: 0 من أصل 0</span>
+            <span>تلميح: اضغط على الرمز أو رقم الهاتف لنسخه فوراً</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer class="footer-note">
@@ -1725,7 +2692,121 @@
       </svg>
       <span>جميع البيانات تُحفظ بشكل آمن ومباشر</span>
     </footer>
+
+    <button type="button" class="admin-entry-btn" id="openAdminBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+      <span>لوحة الإدارة والتحكم بالبيانات</span>
+    </button>
   </main>
+
+  <!-- نافذة إضافة / تعديل سجل من لوحة الإدارة -->
+  <div class="admin-modal-backdrop" id="adminRecordModal" role="dialog" aria-modal="true" aria-labelledby="adminRecordModalTitle">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title" id="adminRecordModalTitle">تعديل بيانات التسجيل</h3>
+        <button type="button" class="admin-modal-close" id="adminRecordCloseBtn" aria-label="إغلاق">×</button>
+      </div>
+
+      <form class="admin-modal-form" id="adminRecordForm" novalidate>
+        <div class="form-alert" id="adminRecordAlert" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span id="adminRecordAlertText"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="adminModalRegCode">رمز التسجيل</label>
+          <div class="admin-modal-inline">
+            <input type="text" id="adminModalRegCode" class="field-input code-input" style="padding: 0 14px;" placeholder="REG-XXXXXX" />
+            <button type="button" class="admin-btn" id="adminModalGenCodeBtn" style="height: 54px; flex-shrink: 0;" title="توليد رمز جديد">توليد</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="adminModalName">
+            الاسم الثلاثي
+            <span class="required-dot" aria-hidden="true">*</span>
+          </label>
+          <input type="text" id="adminModalName" class="field-input" style="padding: 0 14px;" placeholder="مثال: محمد علي حسن" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="adminModalPhone">
+            رقم الهاتف
+            <span class="required-dot" aria-hidden="true">*</span>
+          </label>
+          <input type="tel" id="adminModalPhone" class="field-input phone-input" style="padding: 0 14px;" placeholder="0770 123 4567" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="adminModalRestaurant">
+            المطعم
+            <span class="required-dot" aria-hidden="true">*</span>
+          </label>
+          <select id="adminModalRestaurant" class="admin-control" required>
+            <option value="">اختر المطعم...</option>
+            <option value="OG بركر">OG بركر</option>
+            <option value="أيوب">أيوب</option>
+            <option value="البستان">البستان</option>
+            <option value="دار اليمن">دار اليمن</option>
+            <option value="__custom__">مخصص (إدخال يدوي)...</option>
+          </select>
+        </div>
+
+        <div class="field-group" id="adminModalCustomRestWrap" style="display: none;">
+          <label class="field-label" for="adminModalCustomRestaurant">اسم المطعم المخصص</label>
+          <input type="text" id="adminModalCustomRestaurant" class="field-input" style="padding: 0 14px;" placeholder="أدخل اسم المطعم" />
+        </div>
+
+        <label class="admin-checkbox-label" id="adminModalSkipDupWrap">
+          <input type="checkbox" class="admin-checkbox" id="adminModalSkipDup" />
+          <span>السماح بالإضافة حتى لو رقم الهاتف مسجّل مسبقاً</span>
+        </label>
+
+        <div class="admin-modal-actions">
+          <button type="submit" class="submit-btn" id="adminRecordSaveBtn">
+            <span class="btn-text">حفظ البيانات</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="admin-btn" id="adminRecordCancelBtn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد الحذف -->
+  <div class="admin-modal-backdrop" id="adminConfirmModal" role="dialog" aria-modal="true" aria-labelledby="adminConfirmTitle">
+    <div class="admin-modal is-danger">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title" id="adminConfirmTitle">تأكيد الحذف النهائي</h3>
+        <button type="button" class="admin-modal-close" id="adminConfirmCloseBtn" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="form-alert" id="adminConfirmAlert" role="alert" style="margin-bottom: 12px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span id="adminConfirmAlertText"></span>
+      </div>
+
+      <div class="admin-confirm-summary" id="adminConfirmSummary"></div>
+
+      <div class="admin-modal-actions">
+        <button type="button" class="submit-btn admin-btn-solid-danger" id="adminConfirmDeleteBtn" style="background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff;">
+          <span class="btn-text">نعم، حذف نهائياً</span>
+          <span class="spinner" aria-hidden="true" style="border-color: rgba(255,255,255,0.3); border-top-color: #fff;"></span>
+        </button>
+        <button type="button" class="admin-btn" id="adminConfirmCancelBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
 
   <!-- إشعار منبثق -->
   <div class="toast" id="toast" role="status" aria-live="polite">
@@ -1753,9 +2834,11 @@
       }
 
       // عناصر الصفحة
+      const pageWrapper = document.querySelector(".page-wrapper");
       const formSection = document.getElementById("formSection");
       const lookupSection = document.getElementById("lookupSection");
       const successView = document.getElementById("successView");
+      const adminSection = document.getElementById("adminSection");
       const successTitleEl = document.getElementById("successTitle");
       const successSubtitleEl = document.getElementById("successSubtitle");
       const duplicateNote = document.getElementById("duplicateNote");
@@ -1813,11 +2896,13 @@
         setupBanner.classList.add("is-visible");
       }
 
-      // التنقل المنظّم بين واجهات البطاقة الثلاث
+      // التنقل المنظّم بين واجهات البطاقة
       function showView(view) {
         formSection.classList.toggle("is-hidden", view !== "form");
         lookupSection.classList.toggle("is-active", view === "lookup");
         successView.classList.toggle("is-active", view === "success");
+        adminSection.classList.toggle("is-active", view === "admin");
+        pageWrapper.classList.toggle("is-admin-wide", view === "admin");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1968,9 +3053,30 @@
         }, 2800);
       }
 
-      function renderReceiptTime(timeText) {
+      async function copyTextToClipboard(text, successMsg, failMsg) {
+        if (!text) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            temp.remove();
+          }
+          showToast(successMsg);
+        } catch {
+          showToast(failMsg || "تعذر النسخ يدوياً");
+        }
+      }
+
+      function renderTimeIntoElement(targetEl, timeText) {
         const raw = String(timeText || "");
-        receiptTimeEl.textContent = "";
+        targetEl.textContent = "";
         if (raw.includes("(معدّل)")) {
           const datePart = raw.replace("(معدّل)", "").trim();
           const dateSpan = document.createElement("span");
@@ -1981,16 +3087,20 @@
           badgeSpan.textContent = " (معدّل)";
           badgeSpan.style.color = "#7dd3fc";
           badgeSpan.style.fontSize = "0.82rem";
-          receiptTimeEl.appendChild(dateSpan);
-          receiptTimeEl.appendChild(badgeSpan);
+          targetEl.appendChild(dateSpan);
+          targetEl.appendChild(badgeSpan);
         } else if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
           const dateSpan = document.createElement("span");
           dateSpan.dir = "ltr";
           dateSpan.textContent = raw;
-          receiptTimeEl.appendChild(dateSpan);
+          targetEl.appendChild(dateSpan);
         } else {
-          receiptTimeEl.textContent = raw;
+          targetEl.textContent = raw || "—";
         }
+      }
+
+      function renderReceiptTime(timeText) {
+        renderTimeIntoElement(receiptTimeEl, timeText);
       }
 
       // دوال التحقق للاستمارة الرئيسية
@@ -2467,38 +3577,1190 @@
       });
 
       // زر نسخ رمز التسجيل (مع بديل متوافق مع متصفحات واتساب وتيليجرام)
-      copyBtn.addEventListener("click", async () => {
-        if (!currentRegCode) return;
+      copyBtn.addEventListener("click", () => {
+        copyTextToClipboard(
+          currentRegCode,
+          "تم نسخ رمز التسجيل ✓",
+          "تعذر النسخ، انسخ الرمز يدوياً"
+        );
+      });
+
+      // =========================================================
+      // لوحة إدارة البيانات المخزونة في Google Sheets والتحكم الكامل بها
+      // =========================================================
+      const ADMIN_KEY_STORAGE = "student_reg_admin_key_v1";
+      const ADMIN_DEMO_KEY = "student_reg_admin_demo_records_v1";
+      const BASE_RESTAURANTS = ["OG بركر", "أيوب", "البستان", "دار اليمن"];
+
+      const openAdminBtn = document.getElementById("openAdminBtn");
+      const adminLoginBox = document.getElementById("adminLoginBox");
+      const adminDashboardBox = document.getElementById("adminDashboardBox");
+      const adminLoginForm = document.getElementById("adminLoginForm");
+      const adminLoginAlert = document.getElementById("adminLoginAlert");
+      const adminLoginAlertText = document.getElementById("adminLoginAlertText");
+      const adminKeyGroup = document.getElementById("adminKeyGroup");
+      const adminKeyInput = document.getElementById("adminKeyInput");
+      const toggleAdminKeyBtn = document.getElementById("toggleAdminKeyBtn");
+      const adminLoginSubmitBtn = document.getElementById("adminLoginSubmitBtn");
+      const adminLoginBtnText = adminLoginSubmitBtn.querySelector(".btn-text");
+      const backFromAdminLoginBtn = document.getElementById("backFromAdminLoginBtn");
+
+      const adminConnectionBadge = document.getElementById("adminConnectionBadge");
+      const adminLastSyncText = document.getElementById("adminLastSyncText");
+      const adminDashAlert = document.getElementById("adminDashAlert");
+      const adminDashAlertText = document.getElementById("adminDashAlertText");
+      const adminAddBtn = document.getElementById("adminAddBtn");
+      const adminRefreshBtn = document.getElementById("adminRefreshBtn");
+      const adminExportCsvBtn = document.getElementById("adminExportCsvBtn");
+      const adminCopyPhonesBtn = document.getElementById("adminCopyPhonesBtn");
+      const adminBackToFormBtn = document.getElementById("adminBackToFormBtn");
+      const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+
+      const adminStatsGrid = document.getElementById("adminStatsGrid");
+      const statTotalEl = document.getElementById("statTotal");
+      const statOgEl = document.getElementById("statOg");
+      const statAyoubEl = document.getElementById("statAyoub");
+      const statBustanEl = document.getElementById("statBustan");
+      const statYemenEl = document.getElementById("statYemen");
+
+      const adminSearchInput = document.getElementById("adminSearchInput");
+      const adminSearchClearBtn = document.getElementById("adminSearchClearBtn");
+      const adminFilterRestaurant = document.getElementById("adminFilterRestaurant");
+      const adminSortSelect = document.getElementById("adminSortSelect");
+      const adminBulkBar = document.getElementById("adminBulkBar");
+      const adminSelectedCountEl = document.getElementById("adminSelectedCount");
+      const adminClearSelectBtn = document.getElementById("adminClearSelectBtn");
+      const adminBulkDeleteBtn = document.getElementById("adminBulkDeleteBtn");
+      const adminSelectAll = document.getElementById("adminSelectAll");
+      const adminTableBody = document.getElementById("adminTableBody");
+      const adminLoadingState = document.getElementById("adminLoadingState");
+      const adminEmptyState = document.getElementById("adminEmptyState");
+      const adminVisibleCountEl = document.getElementById("adminVisibleCount");
+
+      // عناصر نافذة الإضافة والتعديل
+      const adminRecordModal = document.getElementById("adminRecordModal");
+      const adminRecordModalTitle = document.getElementById("adminRecordModalTitle");
+      const adminRecordCloseBtn = document.getElementById("adminRecordCloseBtn");
+      const adminRecordForm = document.getElementById("adminRecordForm");
+      const adminRecordAlert = document.getElementById("adminRecordAlert");
+      const adminRecordAlertText = document.getElementById("adminRecordAlertText");
+      const adminModalRegCode = document.getElementById("adminModalRegCode");
+      const adminModalGenCodeBtn = document.getElementById("adminModalGenCodeBtn");
+      const adminModalName = document.getElementById("adminModalName");
+      const adminModalPhone = document.getElementById("adminModalPhone");
+      const adminModalRestaurant = document.getElementById("adminModalRestaurant");
+      const adminModalCustomRestWrap = document.getElementById("adminModalCustomRestWrap");
+      const adminModalCustomRestaurant = document.getElementById("adminModalCustomRestaurant");
+      const adminModalSkipDupWrap = document.getElementById("adminModalSkipDupWrap");
+      const adminModalSkipDup = document.getElementById("adminModalSkipDup");
+      const adminRecordSaveBtn = document.getElementById("adminRecordSaveBtn");
+      const adminRecordSaveBtnText = adminRecordSaveBtn.querySelector(".btn-text");
+      const adminRecordCancelBtn = document.getElementById("adminRecordCancelBtn");
+
+      // عناصر نافذة تأكيد الحذف
+      const adminConfirmModal = document.getElementById("adminConfirmModal");
+      const adminConfirmCloseBtn = document.getElementById("adminConfirmCloseBtn");
+      const adminConfirmAlert = document.getElementById("adminConfirmAlert");
+      const adminConfirmAlertText = document.getElementById("adminConfirmAlertText");
+      const adminConfirmSummary = document.getElementById("adminConfirmSummary");
+      const adminConfirmDeleteBtn = document.getElementById("adminConfirmDeleteBtn");
+      const adminConfirmCancelBtn = document.getElementById("adminConfirmCancelBtn");
+
+      let currentAdminKey = "";
+      let adminRecords = [];
+      let adminSelectedKeys = new Set();
+      let adminActiveRestaurantFilter = "ALL";
+      let adminModalMode = "create";
+      let adminEditingTarget = null;
+      let adminPendingDeleteTargets = [];
+      let adminModalBusy = false;
+
+      function getStoredAdminKey() {
         try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(currentRegCode);
-          } else {
-            const temp = document.createElement("textarea");
-            temp.value = currentRegCode;
-            temp.style.position = "fixed";
-            temp.style.opacity = "0";
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand("copy");
-            temp.remove();
-          }
-          showToast("تم نسخ رمز التسجيل ✓");
+          return sessionStorage.getItem(ADMIN_KEY_STORAGE) || "";
         } catch {
-          showToast("تعذر النسخ، انسخ الرمز يدوياً");
+          return "";
+        }
+      }
+
+      function setStoredAdminKey(key) {
+        currentAdminKey = key || "";
+        try {
+          if (currentAdminKey) {
+            sessionStorage.setItem(ADMIN_KEY_STORAGE, currentAdminKey);
+          } else {
+            sessionStorage.removeItem(ADMIN_KEY_STORAGE);
+          }
+        } catch {}
+      }
+
+      function showBoxAlert(boxEl, textEl, message) {
+        textEl.textContent = message;
+        boxEl.classList.add("is-visible");
+      }
+
+      function hideBoxAlert(boxEl, textEl) {
+        boxEl.classList.remove("is-visible");
+        textEl.textContent = "";
+      }
+
+      function getRecordKey(rec) {
+        return String(rec.rowIndex || 0) + "::" + String(rec.regCode || "");
+      }
+
+      function normalizeRecordFromServer(item, idx) {
+        const rawPhone = String((item && item.phone) || "").trim();
+        const normalizedPhone = normalizePhone(rawPhone);
+        const displayPhone = /^07[3-9]\d{8}$/.test(normalizedPhone)
+          ? normalizedPhone
+          : normalizeDigits(rawPhone);
+
+        return {
+          rowIndex: Number(item && item.rowIndex) || (idx + 2),
+          regCode: String((item && item.regCode) || "").trim(),
+          fullName: String((item && item.fullName) || "").trim(),
+          phone: displayPhone,
+          restaurant: String((item && item.restaurant) || "").trim(),
+          timestamp: String((item && item.timestamp) || "").trim(),
+        };
+      }
+
+      function loadDemoAdminRecords() {
+        try {
+          const raw = localStorage.getItem(ADMIN_DEMO_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch {}
+
+        const initial = [
+          {
+            rowIndex: 2,
+            regCode: "REG-DEMO01",
+            fullName: "علي حسين كاظم",
+            phone: "07701234567",
+            restaurant: "OG بركر",
+            timestamp: "2026-12-19 07:30",
+          },
+          {
+            rowIndex: 3,
+            regCode: "REG-DEMO02",
+            fullName: "زينب محمد جاسم",
+            phone: "07801234567",
+            restaurant: "البستان",
+            timestamp: "2026-12-19 07:35",
+          },
+          {
+            rowIndex: 4,
+            regCode: "REG-DEMO03",
+            fullName: "مصطفى عباس كريم",
+            phone: "07501234567",
+            restaurant: "دار اليمن",
+            timestamp: "2026-12-19 07:40",
+          },
+        ];
+
+        const saved = loadSavedRegistration();
+        if (saved && saved.regCode) {
+          initial.push({
+            rowIndex: 5,
+            regCode: saved.regCode,
+            fullName: saved.fullName,
+            phone: saved.phone,
+            restaurant: saved.restaurant,
+            timestamp: saved.timeText || formatBaghdadNow(),
+          });
+        }
+        saveDemoAdminRecords(initial);
+        return initial;
+      }
+
+      function saveDemoAdminRecords(records) {
+        try {
+          localStorage.setItem(ADMIN_DEMO_KEY, JSON.stringify(records));
+        } catch {}
+      }
+
+      async function sendAdminRequest(action, params = {}) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 25000);
+
+        try {
+          const payload = new URLSearchParams({
+            ...params,
+            action,
+            adminKey: currentAdminKey,
+            website: "",
+          });
+
+          const response = await fetch(SCRIPT_URL.trim(), {
+            method: "POST",
+            redirect: "follow",
+            body: payload,
+            signal: controller.signal,
+          });
+
+          const rawText = await response.text();
+          let data;
+          try {
+            data = JSON.parse(rawText);
+          } catch {
+            if (rawText.trim().startsWith("<")) {
+              throw new Error(
+                "تعذر الاتصال: تأكد من نشر Google Apps Script بصلاحية «أي شخص (Anyone)»."
+              );
+            }
+            throw new Error("استجابة غير متوقعة من الخادم.");
+          }
+
+          if (data && (data.status === "unauthorized" || data.code === "UNAUTHORIZED")) {
+            const err = new Error(data.message || "رمز الإدارة غير صحيح.");
+            err.isUnauthorized = true;
+            throw err;
+          }
+
+          return data;
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      }
+
+      function setAdminLoginLoading(loading) {
+        adminLoginSubmitBtn.disabled = loading;
+        adminLoginSubmitBtn.classList.toggle("is-loading", loading);
+        adminLoginBtnText.textContent = loading ? "جاري التحقق وجلب البيانات..." : "دخول وعرض البيانات";
+      }
+
+      function setAdminTableLoading(loading) {
+        adminLoadingState.classList.toggle("is-visible", loading);
+        if (loading) {
+          adminEmptyState.classList.remove("is-visible");
+          adminTableBody.innerHTML = "";
+        }
+      }
+
+      function showAdminAuthScreen(errorMsg = "") {
+        adminLoginBox.classList.remove("is-hidden");
+        adminDashboardBox.classList.add("is-hidden");
+        if (errorMsg) {
+          showBoxAlert(adminLoginAlert, adminLoginAlertText, errorMsg);
+        } else {
+          hideBoxAlert(adminLoginAlert, adminLoginAlertText);
+        }
+      }
+
+      function showAdminDashboardScreen() {
+        adminLoginBox.classList.add("is-hidden");
+        adminDashboardBox.classList.remove("is-hidden");
+        if (isConfigured()) {
+          adminConnectionBadge.textContent = "متصل بـ Google Sheets";
+          adminConnectionBadge.classList.remove("is-demo");
+        } else {
+          adminConnectionBadge.textContent = "وضع المعاينة التجريبي";
+          adminConnectionBadge.classList.add("is-demo");
+        }
+      }
+
+      function syncRestaurantDropdownOptions() {
+        const extra = new Set();
+        adminRecords.forEach((r) => {
+          if (r.restaurant && !BASE_RESTAURANTS.includes(r.restaurant)) {
+            extra.add(r.restaurant);
+          }
+        });
+
+        const prevFilter = adminFilterRestaurant.value || "ALL";
+        adminFilterRestaurant.innerHTML = "";
+        const allOpt = document.createElement("option");
+        allOpt.value = "ALL";
+        allOpt.textContent = "كل المطاعم";
+        adminFilterRestaurant.appendChild(allOpt);
+
+        BASE_RESTAURANTS.concat(Array.from(extra)).forEach((name) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          adminFilterRestaurant.appendChild(opt);
+        });
+        adminFilterRestaurant.value =
+          Array.from(adminFilterRestaurant.options).some((o) => o.value === prevFilter)
+            ? prevFilter
+            : "ALL";
+
+        const prevModalVal = adminModalRestaurant.value;
+        adminModalRestaurant.innerHTML = "";
+        const placeholderOpt = document.createElement("option");
+        placeholderOpt.value = "";
+        placeholderOpt.textContent = "اختر المطعم...";
+        adminModalRestaurant.appendChild(placeholderOpt);
+
+        BASE_RESTAURANTS.concat(Array.from(extra)).forEach((name) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          adminModalRestaurant.appendChild(opt);
+        });
+
+        const customOpt = document.createElement("option");
+        customOpt.value = "__custom__";
+        customOpt.textContent = "مخصص (إدخال يدوي)...";
+        adminModalRestaurant.appendChild(customOpt);
+
+        if (Array.from(adminModalRestaurant.options).some((o) => o.value === prevModalVal)) {
+          adminModalRestaurant.value = prevModalVal;
+        }
+      }
+
+      function getFilteredAdminRecords() {
+        const q = normalizeDigits(adminSearchInput.value).toLowerCase().trim();
+        const sortBy = adminSortSelect.value;
+
+        const filtered = adminRecords.filter((rec) => {
+          if (adminActiveRestaurantFilter !== "ALL" && rec.restaurant !== adminActiveRestaurantFilter) {
+            return false;
+          }
+          if (!q) return true;
+          const haystack = [
+            rec.regCode,
+            rec.fullName,
+            normalizeDigits(rec.phone),
+            rec.restaurant,
+            rec.timestamp,
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        filtered.sort((a, b) => {
+          if (sortBy === "oldest") {
+            return a.rowIndex - b.rowIndex;
+          }
+          if (sortBy === "name") {
+            return a.fullName.localeCompare(b.fullName, "ar");
+          }
+          if (sortBy === "restaurant") {
+            return a.restaurant.localeCompare(b.restaurant, "ar") || (b.rowIndex - a.rowIndex);
+          }
+          return b.rowIndex - a.rowIndex;
+        });
+
+        return filtered;
+      }
+
+      function updateAdminStats() {
+        let og = 0;
+        let ayoub = 0;
+        let bustan = 0;
+        let yemen = 0;
+        adminRecords.forEach((rec) => {
+          if (rec.restaurant === "OG بركر") og++;
+          else if (rec.restaurant === "أيوب") ayoub++;
+          else if (rec.restaurant === "البستان") bustan++;
+          else if (rec.restaurant === "دار اليمن") yemen++;
+        });
+
+        statTotalEl.textContent = String(adminRecords.length);
+        statOgEl.textContent = String(og);
+        statAyoubEl.textContent = String(ayoub);
+        statBustanEl.textContent = String(bustan);
+        statYemenEl.textContent = String(yemen);
+
+        Array.from(adminStatsGrid.querySelectorAll(".stat-card")).forEach((card) => {
+          card.classList.toggle("is-selected", card.dataset.restaurant === adminActiveRestaurantFilter);
+        });
+      }
+
+      function updateBulkSelectionUI(visibleRecords) {
+        const visibleKeys = new Set(visibleRecords.map(getRecordKey));
+        let visibleSelectedCount = 0;
+        visibleKeys.forEach((k) => {
+          if (adminSelectedKeys.has(k)) visibleSelectedCount++;
+        });
+
+        adminSelectAll.checked =
+          visibleRecords.length > 0 && visibleSelectedCount === visibleRecords.length;
+        adminSelectAll.indeterminate =
+          visibleSelectedCount > 0 && visibleSelectedCount < visibleRecords.length;
+
+        const totalSelected = adminSelectedKeys.size;
+        adminBulkBar.classList.toggle("is-visible", totalSelected > 0);
+        adminSelectedCountEl.textContent = "تم تحديد " + totalSelected + " سجل";
+      }
+
+      function renderAdminDashboard() {
+        syncRestaurantDropdownOptions();
+        updateAdminStats();
+
+        const validKeys = new Set(adminRecords.map(getRecordKey));
+        Array.from(adminSelectedKeys).forEach((k) => {
+          if (!validKeys.has(k)) adminSelectedKeys.delete(k);
+        });
+
+        const visible = getFilteredAdminRecords();
+        adminTableBody.innerHTML = "";
+        adminVisibleCountEl.textContent =
+          "المعروض: " + visible.length + " من أصل " + adminRecords.length;
+
+        if (visible.length === 0) {
+          adminEmptyState.classList.add("is-visible");
+          updateBulkSelectionUI(visible);
+          return;
+        }
+        adminEmptyState.classList.remove("is-visible");
+
+        const fragment = document.createDocumentFragment();
+        visible.forEach((rec, index) => {
+          const recKey = getRecordKey(rec);
+          const isSelected = adminSelectedKeys.has(recKey);
+
+          const tr = document.createElement("tr");
+          if (isSelected) tr.classList.add("is-row-selected");
+
+          // خانة التحديد
+          const tdCheck = document.createElement("td");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "admin-checkbox";
+          cb.checked = isSelected;
+          cb.setAttribute("aria-label", "تحديد " + (rec.fullName || rec.regCode));
+          cb.addEventListener("change", () => {
+            if (cb.checked) adminSelectedKeys.add(recKey);
+            else adminSelectedKeys.delete(recKey);
+            tr.classList.toggle("is-row-selected", cb.checked);
+            updateBulkSelectionUI(visible);
+          });
+          tdCheck.appendChild(cb);
+
+          // الرقم التسلسلي ورقم الصف
+          const tdNum = document.createElement("td");
+          tdNum.className = "admin-row-num";
+          tdNum.textContent = String(index + 1);
+          tdNum.title = "رقم الصف في الشيت: " + rec.rowIndex;
+
+          // رمز التسجيل
+          const tdCode = document.createElement("td");
+          const codeBtn = document.createElement("button");
+          codeBtn.type = "button";
+          codeBtn.className = "admin-copy-chip";
+          codeBtn.textContent = rec.regCode || "—";
+          codeBtn.title = "اضغط لنسخ رمز التسجيل";
+          codeBtn.addEventListener("click", () => {
+            if (rec.regCode) {
+              copyTextToClipboard(rec.regCode, "تم نسخ الرمز " + rec.regCode + " ✓");
+            }
+          });
+          tdCode.appendChild(codeBtn);
+
+          // الاسم الثلاثي
+          const tdName = document.createElement("td");
+          tdName.textContent = rec.fullName || "—";
+
+          // رقم الهاتف
+          const tdPhone = document.createElement("td");
+          const phoneBtn = document.createElement("button");
+          phoneBtn.type = "button";
+          phoneBtn.className = "admin-phone-btn";
+          phoneBtn.textContent = rec.phone || "—";
+          phoneBtn.title = "اضغط لنسخ رقم الهاتف";
+          phoneBtn.addEventListener("click", () => {
+            if (rec.phone) {
+              copyTextToClipboard(rec.phone, "تم نسخ الرقم " + rec.phone + " ✓");
+            }
+          });
+          tdPhone.appendChild(phoneBtn);
+
+          // المطعم
+          const tdRest = document.createElement("td");
+          const restPill = document.createElement("span");
+          restPill.className = "restaurant-pill";
+          restPill.textContent = rec.restaurant || "—";
+          tdRest.appendChild(restPill);
+
+          // التاريخ والوقت
+          const tdTime = document.createElement("td");
+          tdTime.style.fontSize = "0.8rem";
+          tdTime.style.color = "var(--text-secondary)";
+          renderTimeIntoElement(tdTime, rec.timestamp);
+
+          // أزرار التحكم
+          const tdActions = document.createElement("td");
+          const actionsWrap = document.createElement("div");
+          actionsWrap.className = "admin-row-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "row-action-btn is-edit";
+          editBtn.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>تعديل</span>';
+          editBtn.addEventListener("click", () => openAdminRecordModal("edit", rec));
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "row-action-btn is-delete";
+          deleteBtn.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>حذف</span>';
+          deleteBtn.addEventListener("click", () => openAdminConfirmModal([rec]));
+
+          actionsWrap.appendChild(editBtn);
+          actionsWrap.appendChild(deleteBtn);
+          tdActions.appendChild(actionsWrap);
+
+          tr.appendChild(tdCheck);
+          tr.appendChild(tdNum);
+          tr.appendChild(tdCode);
+          tr.appendChild(tdName);
+          tr.appendChild(tdPhone);
+          tr.appendChild(tdRest);
+          tr.appendChild(tdTime);
+          tr.appendChild(tdActions);
+          fragment.appendChild(tr);
+        });
+
+        adminTableBody.appendChild(fragment);
+        updateBulkSelectionUI(visible);
+      }
+
+      async function fetchAndRenderAdminRecords({ showLoadingSpinner = true } = {}) {
+        hideBoxAlert(adminDashAlert, adminDashAlertText);
+
+        if (!isConfigured()) {
+          adminRecords = loadDemoAdminRecords().map(normalizeRecordFromServer);
+          adminLastSyncText.textContent = "بيانات معاينة محلية (لم يتم ربط Google Apps Script بعد)";
+          renderAdminDashboard();
+          return;
+        }
+
+        if (showLoadingSpinner) setAdminTableLoading(true);
+        adminRefreshBtn.disabled = true;
+
+        try {
+          const data = await sendAdminRequest("adminList");
+          if (data && data.status === "success" && Array.isArray(data.records)) {
+            adminRecords = data.records.map(normalizeRecordFromServer);
+            adminLastSyncText.textContent = "آخر تحديث من Google Sheets: " + formatBaghdadNow();
+            renderAdminDashboard();
+          } else {
+            const serverMsg = (data && data.message) || "";
+            throw new Error(
+              serverMsg
+                ? serverMsg + " — تأكد من إضافة أوامر لوحة الإدارة في Google Apps Script ونشر نسخة جديدة."
+                : "لم يَعُد الخادم بقائمة السجلات. تأكد من تحديث Google Apps Script (Code.gs) بأوامر الإدارة ونشر نسخة جديدة."
+            );
+          }
+        } catch (err) {
+          if (err && err.isUnauthorized) {
+            setStoredAdminKey("");
+            showAdminAuthScreen(err.message);
+            return;
+          }
+          const msg =
+            err && err.name === "AbortError"
+              ? "انتهت مهلة الاتصال بـ Google Sheets."
+              : (err && err.message) || "تعذر جلب البيانات من Google Sheets.";
+          showBoxAlert(adminDashAlert, adminDashAlertText, msg);
+          if (adminRecords.length > 0) {
+            renderAdminDashboard();
+          } else {
+            adminEmptyState.classList.add("is-visible");
+          }
+        } finally {
+          setAdminTableLoading(false);
+          adminRefreshBtn.disabled = false;
+        }
+      }
+
+      async function openAdminSection() {
+        showView("admin");
+        const storedKey = getStoredAdminKey();
+        if (storedKey) {
+          currentAdminKey = storedKey;
+          showAdminDashboardScreen();
+          await fetchAndRenderAdminRecords();
+        } else {
+          showAdminAuthScreen("");
+          setTimeout(() => adminKeyInput.focus(), 60);
+        }
+      }
+
+      openAdminBtn.addEventListener("click", () => {
+        openAdminSection();
+      });
+
+      backFromAdminLoginBtn.addEventListener("click", () => {
+        showView("form");
+      });
+
+      adminBackToFormBtn.addEventListener("click", () => {
+        showView("form");
+      });
+
+      adminLogoutBtn.addEventListener("click", () => {
+        setStoredAdminKey("");
+        adminRecords = [];
+        adminSelectedKeys.clear();
+        adminKeyInput.value = "";
+        showAdminAuthScreen("");
+        showView("form");
+        showToast("تم تسجيل الخروج من لوحة الإدارة");
+      });
+
+      toggleAdminKeyBtn.addEventListener("click", () => {
+        const isPassword = adminKeyInput.type === "password";
+        adminKeyInput.type = isPassword ? "text" : "password";
+      });
+
+      adminLoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideBoxAlert(adminLoginAlert, adminLoginAlertText);
+
+        const keyVal = adminKeyInput.value.trim();
+        if (!keyVal) {
+          adminKeyGroup.classList.add("is-invalid");
+          triggerShake(adminKeyGroup);
+          adminKeyInput.focus();
+          return;
+        }
+        adminKeyGroup.classList.remove("is-invalid");
+
+        currentAdminKey = keyVal;
+
+        if (!isConfigured()) {
+          setStoredAdminKey(keyVal);
+          showAdminDashboardScreen();
+          await fetchAndRenderAdminRecords();
+          showToast("تم فتح لوحة الإدارة (وضع المعاينة) ✓");
+          return;
+        }
+
+        setAdminLoginLoading(true);
+        try {
+          const data = await sendAdminRequest("adminList");
+          if (data && data.status === "success" && Array.isArray(data.records)) {
+            setStoredAdminKey(keyVal);
+            adminKeyInput.value = "";
+            adminRecords = data.records.map(normalizeRecordFromServer);
+            adminLastSyncText.textContent = "آخر تحديث من Google Sheets: " + formatBaghdadNow();
+            showAdminDashboardScreen();
+            renderAdminDashboard();
+            showToast("تم تسجيل الدخول وجلب البيانات ✓");
+          } else {
+            currentAdminKey = "";
+            const serverMsg = (data && data.message) || "";
+            showBoxAlert(
+              adminLoginAlert,
+              adminLoginAlertText,
+              serverMsg
+                ? serverMsg + " — تأكد من تحديث Google Apps Script بأوامر الإدارة (adminList)."
+                : "لم يستجب الخادم بقائمة البيانات. يرجى تحديث كود Google Apps Script ونشر نسخة جديدة."
+            );
+          }
+        } catch (err) {
+          currentAdminKey = "";
+          if (err && err.name === "AbortError") {
+            showBoxAlert(adminLoginAlert, adminLoginAlertText, "انتهت مهلة الاتصال بالخادم.");
+          } else {
+            showBoxAlert(
+              adminLoginAlert,
+              adminLoginAlertText,
+              (err && err.message) || "تعذر التحقق من رمز الإدارة."
+            );
+          }
+        } finally {
+          setAdminLoginLoading(false);
         }
       });
 
-      // استرجاع تسجيل الطالب تلقائياً عند إعادة فتح الرابط من نفس الجهاز
-      const initialSaved = loadSavedRegistration();
-      if (
-        initialSaved &&
-        initialSaved.regCode &&
-        initialSaved.fullName &&
-        initialSaved.phone &&
-        initialSaved.restaurant &&
-        (!initialSaved.isDemo || !isConfigured())
-      ) {
-        showSuccess(initialSaved);
+      adminKeyInput.addEventListener("input", () => {
+        adminKeyGroup.classList.remove("is-invalid");
+        hideBoxAlert(adminLoginAlert, adminLoginAlertText);
+      });
+
+      // أحداث الإحصائيات والبحث والفلترة والترتيب
+      adminStatsGrid.addEventListener("click", (e) => {
+        const card = e.target.closest(".stat-card");
+        if (!card) return;
+        adminActiveRestaurantFilter = card.dataset.restaurant || "ALL";
+        adminFilterRestaurant.value = adminActiveRestaurantFilter;
+        renderAdminDashboard();
+      });
+
+      adminFilterRestaurant.addEventListener("change", () => {
+        adminActiveRestaurantFilter = adminFilterRestaurant.value || "ALL";
+        renderAdminDashboard();
+      });
+
+      adminSortSelect.addEventListener("change", () => {
+        renderAdminDashboard();
+      });
+
+      adminSearchInput.addEventListener("input", () => {
+        adminSearchClearBtn.classList.toggle("is-visible", Boolean(adminSearchInput.value));
+        renderAdminDashboard();
+      });
+
+      adminSearchClearBtn.addEventListener("click", () => {
+        adminSearchInput.value = "";
+        adminSearchClearBtn.classList.remove("is-visible");
+        renderAdminDashboard();
+        adminSearchInput.focus();
+      });
+
+      adminSelectAll.addEventListener("change", () => {
+        const visible = getFilteredAdminRecords();
+        if (adminSelectAll.checked) {
+          visible.forEach((rec) => adminSelectedKeys.add(getRecordKey(rec)));
+        } else {
+          visible.forEach((rec) => adminSelectedKeys.delete(getRecordKey(rec)));
+        }
+        renderAdminDashboard();
+      });
+
+      adminClearSelectBtn.addEventListener("click", () => {
+        adminSelectedKeys.clear();
+        renderAdminDashboard();
+      });
+
+      adminRefreshBtn.addEventListener("click", async () => {
+        await fetchAndRenderAdminRecords();
+        showToast("تم تحديث البيانات ✓");
+      });
+
+      adminCopyPhonesBtn.addEventListener("click", () => {
+        const visible = getFilteredAdminRecords();
+        const phones = visible.map((r) => r.phone).filter(Boolean);
+        if (phones.length === 0) {
+          showToast("لا توجد أرقام لنسخها");
+          return;
+        }
+        copyTextToClipboard(
+          phones.join("\n"),
+          "تم نسخ " + phones.length + " رقم هاتف ✓"
+        );
+      });
+
+      adminExportCsvBtn.addEventListener("click", () => {
+        const visible = getFilteredAdminRecords();
+        if (visible.length === 0) {
+          showToast("لا توجد بيانات لتصديرها");
+          return;
+        }
+        const escapeCsv = (val) => {
+          const text = String(val == null ? "" : val);
+          return '"' + text.replace(/"/g, '""') + '"';
+        };
+        const headers = ["#", "رمز التسجيل", "الاسم الثلاثي", "رقم الهاتف", "المطعم", "التاريخ والوقت"];
+        const lines = [headers.map(escapeCsv).join(",")];
+        visible.forEach((rec, i) => {
+          lines.push(
+            [
+              i + 1,
+              rec.regCode,
+              rec.fullName,
+              rec.phone,
+              rec.restaurant,
+              rec.timestamp,
+            ]
+              .map(escapeCsv)
+              .join(",")
+          );
+        });
+        const csvContent = "\uFEFF" + lines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        link.href = url;
+        link.download = "registrations-" + dateStamp + ".csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast("تم تصدير ملف Excel (CSV) ✓");
+      });
+
+      // نافذة إضافة / تعديل سجل
+      function syncCustomRestaurantVisibility() {
+        const isCustom = adminModalRestaurant.value === "__custom__";
+        adminModalCustomRestWrap.style.display = isCustom ? "flex" : "none";
+      }
+
+      adminModalRestaurant.addEventListener("change", syncCustomRestaurantVisibility);
+      adminModalGenCodeBtn.addEventListener("click", () => {
+        adminModalRegCode.value = generateRegCode();
+      });
+
+      function setAdminRecordModalLoading(loading) {
+        adminModalBusy = loading;
+        adminRecordSaveBtn.disabled = loading;
+        adminRecordSaveBtn.classList.toggle("is-loading", loading);
+        adminRecordCancelBtn.disabled = loading;
+        adminRecordCloseBtn.disabled = loading;
+        adminRecordSaveBtnText.textContent = loading
+          ? "جاري الحفظ..."
+          : adminModalMode === "edit"
+            ? "حفظ التعديلات"
+            : "إضافة السجل";
+      }
+
+      function openAdminRecordModal(mode, rec = null) {
+        adminModalMode = mode;
+        adminEditingTarget = rec ? { rowIndex: rec.rowIndex, regCode: rec.regCode } : null;
+        hideBoxAlert(adminRecordAlert, adminRecordAlertText);
+        syncRestaurantDropdownOptions();
+
+        if (mode === "edit" && rec) {
+          adminRecordModalTitle.textContent = "تعديل سجل من Google Sheets";
+          adminModalRegCode.value = rec.regCode || "";
+          adminModalName.value = rec.fullName || "";
+          adminModalPhone.value = rec.phone || "";
+          const hasOption = Array.from(adminModalRestaurant.options).some(
+            (o) => o.value === rec.restaurant
+          );
+          if (hasOption) {
+            adminModalRestaurant.value = rec.restaurant;
+            adminModalCustomRestaurant.value = "";
+          } else if (rec.restaurant) {
+            adminModalRestaurant.value = "__custom__";
+            adminModalCustomRestaurant.value = rec.restaurant;
+          } else {
+            adminModalRestaurant.value = "";
+            adminModalCustomRestaurant.value = "";
+          }
+          adminModalSkipDupWrap.style.display = "none";
+          adminRecordSaveBtnText.textContent = "حفظ التعديلات";
+        } else {
+          adminRecordModalTitle.textContent = "إضافة تسجيل جديد إلى Google Sheets";
+          adminModalRegCode.value = generateRegCode();
+          adminModalName.value = "";
+          adminModalPhone.value = "";
+          adminModalRestaurant.value = "";
+          adminModalCustomRestaurant.value = "";
+          adminModalSkipDup.checked = false;
+          adminModalSkipDupWrap.style.display = "inline-flex";
+          adminRecordSaveBtnText.textContent = "إضافة السجل";
+        }
+
+        syncCustomRestaurantVisibility();
+        adminRecordModal.classList.add("is-open");
+        setTimeout(() => adminModalName.focus(), 50);
+      }
+
+      function closeAdminRecordModal() {
+        if (adminModalBusy) return;
+        adminRecordModal.classList.remove("is-open");
+      }
+
+      adminAddBtn.addEventListener("click", () => openAdminRecordModal("create"));
+      adminRecordCloseBtn.addEventListener("click", closeAdminRecordModal);
+      adminRecordCancelBtn.addEventListener("click", closeAdminRecordModal);
+      adminRecordModal.addEventListener("click", (e) => {
+        if (e.target === adminRecordModal) closeAdminRecordModal();
+      });
+
+      adminRecordForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideBoxAlert(adminRecordAlert, adminRecordAlertText);
+
+        const regCode = normalizeRegCode(adminModalRegCode.value) || generateRegCode();
+        const fullName = normalizeName(adminModalName.value);
+        const rawPhone = normalizeDigits(adminModalPhone.value).trim();
+        const normalizedPhone = normalizePhone(rawPhone);
+        const phone = /^07[3-9]\d{8}$/.test(normalizedPhone)
+          ? normalizedPhone
+          : rawPhone.replace(/\s+/g, "");
+        const restaurant =
+          adminModalRestaurant.value === "__custom__"
+            ? normalizeName(adminModalCustomRestaurant.value)
+            : adminModalRestaurant.value.trim();
+
+        if (!fullName) {
+          showBoxAlert(adminRecordAlert, adminRecordAlertText, "يرجى إدخال الاسم.");
+          adminModalName.focus();
+          return;
+        }
+        if (!phone || phone.replace(/\D/g, "").length < 7) {
+          showBoxAlert(adminRecordAlert, adminRecordAlertText, "يرجى إدخال رقم هاتف صحيح.");
+          adminModalPhone.focus();
+          return;
+        }
+        if (!restaurant) {
+          showBoxAlert(adminRecordAlert, adminRecordAlertText, "يرجى اختيار أو كتابة اسم المطعم.");
+          adminModalRestaurant.focus();
+          return;
+        }
+
+        // وضع المعاينة المحلي
+        if (!isConfigured()) {
+          if (adminModalMode === "edit" && adminEditingTarget) {
+            const idx = adminRecords.findIndex(
+              (r) =>
+                (adminEditingTarget.regCode && r.regCode === adminEditingTarget.regCode) ||
+                r.rowIndex === adminEditingTarget.rowIndex
+            );
+            if (idx !== -1) {
+              adminRecords[idx] = {
+                ...adminRecords[idx],
+                regCode,
+                fullName,
+                phone,
+                restaurant,
+                timestamp: formatBaghdadNow() + " (معدّل)",
+              };
+            }
+          } else {
+            const skipDup = adminModalSkipDup.checked;
+            if (!skipDup && adminRecords.some((r) => normalizePhone(r.phone) === normalizePhone(phone))) {
+              showBoxAlert(adminRecordAlert, adminRecordAlertText, "رقم الهاتف مسجّل مسبقاً في الجدول.");
+              return;
+            }
+            const maxRow = adminRecords.reduce((m, r) => Math.max(m, r.rowIndex), 1);
+            adminRecords.push({
+              rowIndex: maxRow + 1,
+              regCode,
+              fullName,
+              phone,
+              restaurant,
+              timestamp: formatBaghdadNow(),
+            });
+          }
+          saveDemoAdminRecords(adminRecords);
+          adminRecordModal.classList.remove("is-open");
+          renderAdminDashboard();
+          showToast(adminModalMode === "edit" ? "تم حفظ التعديل ✓" : "تمت الإضافة بنجاح ✓");
+          return;
+        }
+
+        setAdminRecordModalLoading(true);
+        try {
+          let data;
+          if (adminModalMode === "edit" && adminEditingTarget) {
+            data = await sendAdminRequest("adminUpdate", {
+              rowIndex: String(adminEditingTarget.rowIndex || ""),
+              originalRegCode: adminEditingTarget.regCode || "",
+              regCode,
+              fullName,
+              phone,
+              restaurant,
+            });
+          } else {
+            data = await sendAdminRequest("adminCreate", {
+              regCode,
+              fullName,
+              phone,
+              restaurant,
+              skipDuplicateCheck: adminModalSkipDup.checked ? "true" : "false",
+            });
+          }
+
+          if (data && data.status === "success") {
+            if (Array.isArray(data.records)) {
+              adminRecords = data.records.map(normalizeRecordFromServer);
+              renderAdminDashboard();
+            } else {
+              await fetchAndRenderAdminRecords({ showLoadingSpinner: false });
+            }
+            const saved = loadSavedRegistration();
+            if (
+              saved &&
+              adminModalMode === "edit" &&
+              adminEditingTarget &&
+              saved.regCode === adminEditingTarget.regCode
+            ) {
+              saveRegistration({
+                ...saved,
+                regCode,
+                fullName,
+                phone,
+                restaurant,
+                timeText: (data.record && data.record.timestamp) || saved.timeText,
+              });
+            }
+            adminModalBusy = false;
+            adminRecordModal.classList.remove("is-open");
+            showToast(adminModalMode === "edit" ? "تم تعديل السجل في Google Sheets ✓" : "تمت الإضافة إلى Google Sheets ✓");
+          } else {
+            showBoxAlert(
+              adminRecordAlert,
+              adminRecordAlertText,
+              (data && data.message) || "تعذر حفظ البيانات."
+            );
+          }
+        } catch (err) {
+          if (err && err.isUnauthorized) {
+            adminModalBusy = false;
+            adminRecordModal.classList.remove("is-open");
+            setStoredAdminKey("");
+            showAdminAuthScreen(err.message);
+            return;
+          }
+          showBoxAlert(
+            adminRecordAlert,
+            adminRecordAlertText,
+            (err && err.message) || "تعذر الاتصال بالخادم."
+          );
+        } finally {
+          setAdminRecordModalLoading(false);
+        }
+      });
+
+      // نافذة تأكيد الحذف (مفرد أو جماعي)
+      function setAdminConfirmLoading(loading) {
+        adminModalBusy = loading;
+        adminConfirmDeleteBtn.disabled = loading;
+        adminConfirmDeleteBtn.classList.toggle("is-loading", loading);
+        adminConfirmCancelBtn.disabled = loading;
+        adminConfirmCloseBtn.disabled = loading;
+        const txt = adminConfirmDeleteBtn.querySelector(".btn-text");
+        txt.textContent = loading ? "جاري الحذف..." : "نعم، حذف نهائياً";
+      }
+
+      function openAdminConfirmModal(targets) {
+        if (!targets || targets.length === 0) return;
+        adminPendingDeleteTargets = targets;
+        hideBoxAlert(adminConfirmAlert, adminConfirmAlertText);
+
+        adminConfirmSummary.textContent = "";
+        if (targets.length === 1) {
+          const item = targets[0];
+          const line1 = document.createElement("div");
+          line1.textContent = "هل أنت متأكد من حذف هذا التسجيل نهائياً من Google Sheets؟";
+          const line2 = document.createElement("div");
+          line2.style.marginTop = "6px";
+          line2.style.color = "#fcd34d";
+          line2.textContent =
+            (item.fullName || "بدون اسم") +
+            " — " +
+            (item.phone || "") +
+            (item.regCode ? " (" + item.regCode + ")" : "");
+          adminConfirmSummary.appendChild(line1);
+          adminConfirmSummary.appendChild(line2);
+        } else {
+          adminConfirmSummary.textContent =
+            "هل أنت متأكد من حذف " +
+            targets.length +
+            " تسجيلات محددة بشكل نهائي من Google Sheets؟ لا يمكن التراجع عن هذا الإجراء.";
+        }
+
+        adminConfirmModal.classList.add("is-open");
+      }
+
+      function closeAdminConfirmModal() {
+        if (adminModalBusy) return;
+        adminConfirmModal.classList.remove("is-open");
+      }
+
+      adminBulkDeleteBtn.addEventListener("click", () => {
+        const targets = adminRecords.filter((r) => adminSelectedKeys.has(getRecordKey(r)));
+        openAdminConfirmModal(targets);
+      });
+
+      adminConfirmCloseBtn.addEventListener("click", closeAdminConfirmModal);
+      adminConfirmCancelBtn.addEventListener("click", closeAdminConfirmModal);
+      adminConfirmModal.addEventListener("click", (e) => {
+        if (e.target === adminConfirmModal) closeAdminConfirmModal();
+      });
+
+      adminConfirmDeleteBtn.addEventListener("click", async () => {
+        if (adminPendingDeleteTargets.length === 0) return;
+        hideBoxAlert(adminConfirmAlert, adminConfirmAlertText);
+
+        if (!isConfigured()) {
+          const keysToRemove = new Set(adminPendingDeleteTargets.map(getRecordKey));
+          adminRecords = adminRecords.filter((r) => !keysToRemove.has(getRecordKey(r)));
+          keysToRemove.forEach((k) => adminSelectedKeys.delete(k));
+          saveDemoAdminRecords(adminRecords);
+          adminConfirmModal.classList.remove("is-open");
+          renderAdminDashboard();
+          showToast("تم الحذف بنجاح ✓");
+          return;
+        }
+
+        setAdminConfirmLoading(true);
+        try {
+          const payloadTargets = adminPendingDeleteTargets.map((t) => ({
+            rowIndex: t.rowIndex,
+            regCode: t.regCode,
+          }));
+          const data = await sendAdminRequest("adminDelete", {
+            targets: JSON.stringify(payloadTargets),
+          });
+
+          if (data && data.status === "success") {
+            const deletedCodes = new Set(
+              adminPendingDeleteTargets.map((t) => t.regCode).filter(Boolean)
+            );
+            const saved = loadSavedRegistration();
+            if (saved && saved.regCode && deletedCodes.has(saved.regCode)) {
+              clearSavedRegistration();
+            }
+            adminSelectedKeys.clear();
+            if (Array.isArray(data.records)) {
+              adminRecords = data.records.map(normalizeRecordFromServer);
+              renderAdminDashboard();
+            } else {
+              await fetchAndRenderAdminRecords({ showLoadingSpinner: false });
+            }
+            adminModalBusy = false;
+            adminConfirmModal.classList.remove("is-open");
+            showToast(
+              "تم حذف " + (data.deletedCount || payloadTargets.length) + " سجل من Google Sheets ✓"
+            );
+          } else {
+            showBoxAlert(
+              adminConfirmAlert,
+              adminConfirmAlertText,
+              (data && data.message) || "تعذر تنفيذ الحذف."
+            );
+          }
+        } catch (err) {
+          if (err && err.isUnauthorized) {
+            adminModalBusy = false;
+            adminConfirmModal.classList.remove("is-open");
+            setStoredAdminKey("");
+            showAdminAuthScreen(err.message);
+            return;
+          }
+          showBoxAlert(
+            adminConfirmAlert,
+            adminConfirmAlertText,
+            (err && err.message) || "تعذر الاتصال بالخادم."
+          );
+        } finally {
+          setAdminConfirmLoading(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (adminRecordModal.classList.contains("is-open")) closeAdminRecordModal();
+          if (adminConfirmModal.classList.contains("is-open")) closeAdminConfirmModal();
+        }
+      });
+
+      // فتح لوحة الإدارة مباشرة عند الدخول عبر ?admin أو #admin أو جلسة نشطة، وإلا استرجاع تسجيل الطالب كالمعتاد
+      const urlParams = new URLSearchParams(window.location.search);
+      const shouldOpenAdminOnLoad =
+        urlParams.has("admin") ||
+        window.location.hash === "#admin" ||
+        Boolean(getStoredAdminKey());
+
+      if (shouldOpenAdminOnLoad) {
+        openAdminSection();
+      } else {
+        // استرجاع تسجيل الطالب تلقائياً عند إعادة فتح الرابط من نفس الجهاز
+        const initialSaved = loadSavedRegistration();
+        if (
+          initialSaved &&
+          initialSaved.regCode &&
+          initialSaved.fullName &&
+          initialSaved.phone &&
+          initialSaved.restaurant &&
+          (!initialSaved.isDemo || !isConfigured())
+        ) {
+          showSuccess(initialSaved);
+        }
       }
     })();
   </script>
